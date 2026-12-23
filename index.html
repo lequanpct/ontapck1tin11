@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập & Thi Thử Tin Học 11 - Cuối Kì 1</title>
+    <!-- Tải Tailwind CSS và Google Fonts Inter -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+        }
+        .code-inline {
+            font-family: 'Fira Code', monospace;
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.375rem;
+            font-size: 0.875em;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- 1. HEADER BANNER XANH DƯƠNG GRADIENT -->
+    <header class="header-gradient text-white pt-6 pb-8 px-4 shadow-md">
+        <div class="max-w-2xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug uppercase">
+                TIN HỌC 11 – ÔN TẬP &amp; THI THỬ CUỐI KÌ 1
+            </h1>
+            <p class="mt-1.5 text-blue-100 text-xs sm:text-sm font-medium">
+                Ngân hàng 104 câu hỏi chuẩn đề cương (Bài 9 – Bài 16)
+            </p>
+            <div class="mt-4">
+                <button id="btnFullscreen" type="button"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white font-semibold text-sm border border-white/30 backdrop-blur-xs transition shadow-xs">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                    </svg>
+                    <span id="fullscreenText">Toàn màn hình</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-2xl mx-auto px-3 sm:px-4 mt-4 space-y-4">
+
+        <!-- 2. HAI NÚT CHUYỂN ĐỔI CHẾ ĐỘ LỚN -->
+        <div class="space-y-2.5">
+            <button id="btnTabReview" type="button"
+                class="w-full py-3.5 px-4 rounded-2xl bg-white text-blue-900 font-extrabold text-base sm:text-lg border-2 border-blue-700 shadow-xs transition flex items-center gap-3 text-left">
+                <span class="text-2xl">📘</span>
+                <span>CHẾ ĐỘ ÔN TẬP</span>
+            </button>
+
+            <button id="btnTabMock" type="button"
+                class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 text-blue-900 font-extrabold text-base sm:text-lg border border-slate-200 shadow-xs transition flex items-center gap-3 text-left">
+                <span class="text-2xl">📝</span>
+                <span>ĐỀ THI THỬ</span>
+            </button>
+        </div>
+
+        <!-- 3A. KHUNG BỘ LỌC (CHẾ ĐỘ ÔN TẬP) -->
+        <section id="reviewFilterCard" class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 sm:p-5 space-y-3.5">
+            <div>
+                <label for="filterLesson" class="block text-sm font-bold text-slate-700 mb-1.5">Chọn bài học</label>
+                <select id="filterLesson"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base font-medium text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                    <option value="all">Tất cả các bài (Bài 9 – Bài 16)</option>
+                    <option value="9">Bài 9: Giao tiếp an toàn trên Internet</option>
+                    <option value="10">Bài 10: Lưu trữ dữ liệu và khai thác thông tin</option>
+                    <option value="11">Bài 11: Cơ sở dữ liệu</option>
+                    <option value="12">Bài 12: Hệ quản trị cơ sở dữ liệu</option>
+                    <option value="13">Bài 13: Cơ sở dữ liệu quan hệ</option>
+                    <option value="14">Bài 14: SQL - Ngôn ngữ truy vấn có cấu trúc</option>
+                    <option value="15">Bài 15: Bảo mật và an toàn hệ CSDL</option>
+                    <option value="16">Bài 16: Nghề quản trị cơ sở dữ liệu</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filterType" class="block text-sm font-bold text-slate-700 mb-1.5">Dạng câu hỏi</label>
+                <select id="filterType"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base font-medium text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                    <option value="all">Tất cả dạng câu hỏi</option>
+                    <option value="mc">Nhiều lựa chọn (Phần I)</option>
+                    <option value="tf">Đúng / Sai (Phần II)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filterLevel" class="block text-sm font-bold text-slate-700 mb-1.5">Mức độ nhận thức</label>
+                <select id="filterLevel"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm sm:text-base font-medium text-slate-800 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                    <option value="all">Tất cả mức độ</option>
+                    <option value="NB">Biết (NB)</option>
+                    <option value="TH">Hiểu (TH)</option>
+                    <option value="VD">Vận dụng (VD)</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filterKeyword" class="block text-sm font-bold text-slate-700 mb-1.5">Tìm từ khóa</label>
+                <div class="relative">
+                    <input id="filterKeyword" type="text" placeholder="Ví dụ: SQL, khóa chính, DBA..."
+                        class="w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-9 py-2.5 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                    <button id="btnClearKeyword" type="button" title="Xóa từ khóa"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                        ✕
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3B. THANH ĐIỀU KHIỂN ÔN TẬP (KHỚP CHÍNH XÁC ẢNH MẪU) -->
+        <section id="reviewActionCard" class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <p id="countSummaryText" class="text-sm sm:text-base font-semibold text-slate-700">
+                    Hiển thị 104 / 104 câu hỏi trong đề cương
+                </p>
+                <span id="reviewProgressBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                    Đã làm: 0/104
+                </span>
+            </div>
+
+            <!-- Hàng nút chính giống ảnh mẫu -->
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button id="btnShowAllAns" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white font-bold text-sm shadow-xs transition">
+                    Hiện tất cả đáp án
+                </button>
+                <button id="btnHideAllAns" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-800 font-semibold text-sm border border-slate-300 shadow-xs transition">
+                    Ẩn tất cả đáp án
+                </button>
+                <button id="btnResetReview" type="button"
+                    class="px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 active:scale-[0.99] text-rose-600 font-bold text-sm border border-rose-200 shadow-xs transition">
+                    Làm lại
+                </button>
+                <button id="btnShuffleReview" type="button"
+                    class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 active:scale-[0.99] text-slate-700 font-semibold text-sm border border-slate-300 shadow-xs transition">
+                    🔀 Trộn câu hỏi
+                </button>
+            </div>
+
+            <!-- Checkbox Chấm điểm ngay khi chọn -->
+            <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1 border-t border-slate-100">
+                <input id="chkInstantGrade" type="checkbox" checked
+                    class="w-4 h-4 rounded text-blue-600 border-slate-300 focus:ring-blue-500 cursor-pointer">
+                <span class="text-xs sm:text-sm font-medium text-slate-600">Chấm điểm ngay khi chọn (Chế độ luyện tập)</span>
+            </label>
+        </section>
+
+        <!-- 4. KHUNG ĐIỀU KHIỂN ĐỀ THI THỬ (KHỚP CHÍNH XÁC ẢNH MẪU) -->
+        <section id="mockControlCard" class="hidden bg-white rounded-2xl shadow-xs border border-slate-200/90 p-3.5 sm:p-4">
+            <div class="bg-slate-100/90 border border-slate-200/90 rounded-2xl p-4 space-y-3.5">
+                <h2 class="text-base sm:text-lg font-extrabold text-blue-950 leading-snug">
+                    Đề thi thử tổng hợp: 24 câu Nhiều lựa chọn + 4 câu Đúng/Sai
+                </h2>
+
+                <!-- Ô nhập họ và tên học sinh -->
+                <div>
+                    <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                        Học sinh:
+                    </label>
+                    <input id="studentNameInput" type="text" placeholder="Nhập họ và tên..."
+                        class="w-full sm:w-4/5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 outline-none">
+                </div>
+
+                <!-- Hàng ngang: Đồng hồ xanh đậm (#1e3a8a) + Nút Tạo đề mới màu cam nâu (#c2590a) -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1e3a8a] text-white font-mono font-extrabold text-base shadow-xs">
+                        <svg class="w-4 h-4 text-blue-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <circle cx="12" cy="13" r="8" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M9 2h6" />
+                        </svg>
+                        <span id="mockTimerDisplay">45:00</span>
+                    </div>
+
+                    <button id="btnNewMock" type="button"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c2590a] hover:bg-amber-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-xs transition">
+                        <span class="bg-white/20 px-1 rounded text-xs">🔀</span>
+                        <span>Tạo đề mới</span>
+                    </button>
+                </div>
+
+                <!-- Nút lớn màu xanh lá đậm (#15803d): Nộp bài & Chấm điểm -->
+                <button id="btnSubmitMockTop" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-[#15803d] hover:bg-emerald-800 active:scale-[0.99] text-white font-extrabold text-base shadow-xs transition flex items-center justify-center gap-2">
+                    <span>✔</span>
+                    <span>Nộp bài &amp; Chấm điểm</span>
+                </button>
+
+                <div id="mockProgressText" class="text-xs sm:text-sm font-medium text-slate-600 pt-0.5">
+                    Đã làm: 0/28 câu hỏi trong đề thi thử.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DANH SÁCH THẺ CÂU HỎI -->
+        <div id="questionListContainer" class="space-y-4"></div>
+
+        <!-- THANH NỘP BÀI CUỐI TRANG -->
+        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span id="bottomStatusText" class="text-sm font-medium text-slate-600">
+                Hoàn thành bài làm để xem điểm tổng kết.
+            </span>
+            <button id="btnSubmitBottom" type="button"
+                class="w-full sm:w-auto py-2.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+                <span>✔</span>
+                <span>Nộp bài &amp; Chấm điểm</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- NÚT CUỘN NHANH LÊN ĐẦU TRANG -->
+    <button id="btnScrollTop" type="button" title="Lên đầu trang"
+        class="fixed bottom-5 right-4 z-40 w-11 h-11 rounded-full bg-blue-700 hover:bg-blue-800 text-white shadow-lg flex items-center justify-center transition-all duration-200 opacity-0 pointer-events-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- MODAL KẾT QUẢ ĐIỂM -->
+    <div id="resultModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 modal-animate">
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-700 mx-auto flex items-center justify-center text-3xl mb-3">
+                    🎯
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">KẾT QUẢ BÀI LÀM</h3>
+                <p id="resultStudentName" class="text-sm font-bold text-blue-800 mt-1">Thí sinh: Khách</p>
+                <p id="resultSubtitle" class="text-xs text-slate-500 mt-0.5">Tin học 11 – Cuối kì 1</p>
+
+                <div class="my-4 py-4 px-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200">
+                    <div id="totalScoreDisplay" class="text-4xl sm:text-5xl font-extrabold text-blue-800 mt-1">0.00</div>
+                    <div id="scoreFeedbackText" class="text-xs font-semibold text-emerald-700 mt-1.5">Cố gắng phát huy nhé!</div>
+                </div>
+
+                <div class="space-y-2.5 text-left text-sm bg-slate-50 p-4 rounded-xl border border-slate-200/80 mb-5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">Phần I (Nhiều lựa chọn):</span>
+                        <span id="mcScoreDetail" class="font-bold text-slate-900">0/0 câu (0.00đ)</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-600">Phần II (Đúng / Sai):</span>
+                        <span id="tfScoreDetail" class="font-bold text-slate-900">0/0 ý (0.00đ)</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                        <span class="text-slate-600">Thời gian làm bài:</span>
+                        <span id="timeElapsedDetail" class="font-bold text-blue-700">00:00</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="btnModalReview" type="button"
+                        class="py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">
+                        Xem chi tiết đáp án
+                    </button>
+                    <button id="btnModalRetry" type="button"
+                        class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        Làm lại bài
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. NGÂN HÀNG 104 CÂU HỎI TIN HỌC 11 (BÀI 9 - BÀI 16)
+        // type: 'mc' (Nhiều lựa chọn) | 'tf' (Đúng / Sai)
+        // level: 'NB' (Biết) | 'TH' (Hiểu) | 'VD' (Vận dụng)
+        // =========================================================================
+        const QUESTION_BANK = [
+            // ================= BÀI 9: GIAO TIẾP AN TOÀN TRÊN INTERNET (Câu 1 - 13) =================
+            {
+                origNum: 1, lesson: 9, type: 'mc', level: 'NB',
+                q: "Một trong những rủi ro khi sử dụng Internet không đúng cách là gì?",
+                options: ["Tăng khả năng ghi nhớ", "Mất thông tin cá nhân", "Nâng cao thể lực", "Học tập hiệu quả hơn"],
+                ans: 1,
+                exp: "Sử dụng Internet thiếu an toàn dễ dẫn đến lộ lọt, mất cắp thông tin cá nhân và tài khoản."
+            },
+            {
+                origNum: 2, lesson: 9, type: 'mc', level: 'NB',
+                q: "Nguyên tắc nào sau đây thuộc ba nguyên tắc phòng tránh lừa đảo trên không gian số?",
+                options: ["Tin tưởng ngay", "Chia sẻ nhanh", "Hãy chậm lại", "Phản hồi tức thì"],
+                ans: 2,
+                exp: "Ba nguyên tắc phòng tránh lừa đảo gồm: Hãy chậm lại – Kiểm tra ngay – Dừng lại, không gửi."
+            },
+            {
+                origNum: 3, lesson: 9, type: 'mc', level: 'NB',
+                q: "Quy tắc nào yêu cầu bảo vệ thông tin cá nhân khi tham gia môi trường số?",
+                options: ["Quy tắc lành mạnh", "Quy tắc trách nhiệm", "Quy tắc tôn trọng pháp luật", "Quy tắc an toàn, bảo mật thông tin"],
+                ans: 3,
+                exp: "Quy tắc an toàn, bảo mật thông tin yêu cầu người dùng quản lí mật khẩu và bảo vệ dữ liệu cá nhân."
+            },
+            {
+                origNum: 4, lesson: 9, type: 'mc', level: 'NB',
+                q: "Khi nhận được email từ địa chỉ lạ kèm đường link, em nên làm gì?",
+                options: ["Mở ngay để kiểm tra", "Chuyển tiếp cho bạn bè", "Kiểm tra kỹ, không mở nếu nghi ngờ", "Làm theo hướng dẫn trong email"],
+                ans: 2,
+                exp: "Không nhấp vào các liên kết lạ chưa xác minh để tránh mã độc hoặc trang web giả mạo đánh cắp thông tin."
+            },
+            {
+                origNum: 5, lesson: 9, type: 'mc', level: 'TH',
+                q: "Vì sao cần tránh phản ứng quá khích trước các bình luận tiêu cực trên mạng?",
+                options: ["Vì sẽ mất nhiều thời gian", "Vì có thể làm khủng hoảng lan rộng", "Vì không ai đọc bình luận đó", "Vì bị khóa tài khoản ngay lập tức"],
+                ans: 1,
+                exp: "Phản ứng nóng nảy, đôi co trên mạng dễ khiến xung đột leo thang và khủng hoảng truyền thông lan rộng."
+            },
+            {
+                origNum: 6, lesson: 9, type: 'mc', level: 'TH',
+                q: "Việc không tin vào các quảng cáo quá lời trên mạng giúp người dùng tránh điều gì?",
+                options: ["Mất kết nối Internet", "Bị hạn chế quyền truy cập", "Nguy cơ bị lừa đảo", "Giảm tương tác mạng xã hội"],
+                ans: 2,
+                exp: "Các chiêu trò việc nhẹ lương cao, trúng thưởng lớn thường là bẫy lừa đảo trực tuyến."
+            },
+            {
+                origNum: 7, lesson: 9, type: 'mc', level: 'TH',
+                q: "Tại sao cần xin phép trước khi chia sẻ hình ảnh, thông tin riêng tư của người khác?",
+                options: ["Để tăng lượt xem", "Để thể hiện sự nổi tiếng", "Để tuân thủ quy tắc tôn trọng và trách nhiệm", "Để tránh bị mất tài khoản"],
+                ans: 2,
+                exp: "Tôn trọng quyền riêng tư của người khác là biểu hiện của quy tắc tôn trọng và trách nhiệm trên không gian mạng."
+            },
+            {
+                origNum: 8, lesson: 9, type: 'mc', level: 'VD',
+                q: "Em nhận được tin nhắn yêu cầu chuyển tiền gấp từ tài khoản mang tên bạn em. Cách xử lí phù hợp nhất là gì?",
+                options: ["Chuyển tiền ngay để giúp bạn", "Hỏi số tài khoản rồi chuyển", "Xác minh lại bằng cách liên hệ trực tiếp với bạn", "Chia sẻ tin nhắn lên mạng"],
+                ans: 2,
+                exp: "Cần gọi điện thoại trực tiếp hoặc gặp mặt để xác minh vì tài khoản mạng xã hội của bạn có thể đã bị chiếm đoạt."
+            },
+            {
+                origNum: 9, lesson: 9, type: 'VD',
+                q: "Trong trường hợp nghi ngờ đã cung cấp thông tin cá nhân cho kẻ lừa đảo, em nên làm gì trước tiên?",
+                options: ["Xóa tài khoản mạng xã hội", "Liên hệ ngân hàng hoặc cơ quan chức năng", "Đăng bài cảnh báo", "Không làm gì cả"],
+                ans: 1,
+                exp: "Cần báo ngay cho ngân hàng để khóa thẻ/tài khoản kịp thời và trình báo cơ quan chức năng."
+            },
+            {
+                origNum: 10, lesson: 9, type: 'mc', level: 'VD',
+                q: "Khi tham gia thảo luận trên mạng xã hội, hành vi nào sau đây thể hiện giao tiếp an toàn?",
+                options: ["Sử dụng ngôn từ khiếm nhã để phản biện", "Bình luận theo cảm xúc cá nhân", "Tôn trọng người khác, dùng ngôn từ phù hợp", "Công kích người có ý kiến trái chiều"],
+                ans: 2,
+                exp: "Giao tiếp văn minh, tôn trọng ý kiến người khác và dùng ngôn từ chuẩn mực giúp môi trường mạng an toàn, lành mạnh."
+            },
+            {
+                origNum: 11, lesson: 9, type: 'tf', level: 'NB',
+                q: "Theo nội dung bài Giao tiếp an toàn trên Internet, hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).",
+                items: [
+                    { text: "Internet chỉ mang lại lợi ích và hầu như không có rủi ro cho người sử dụng.", ans: false },
+                    { text: "Người dùng Internet có thể gặp nguy cơ bị lừa đảo và mất thông tin cá nhân.", ans: true },
+                    { text: "Giao tiếp trên mạng không cần tuân thủ quy tắc ứng xử vì là môi trường ảo.", ans: false },
+                    { text: "Sử dụng Internet không đúng cách có thể ảnh hưởng xấu đến sức khỏe và tinh thần.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - S - Đ. Internet tiềm ẩn nhiều rủi ro và người dùng vẫn phải tuân thủ chuẩn mực đạo đức, pháp luật như đời thực."
+            },
+            {
+                origNum: 12, lesson: 9, type: 'tf', level: 'TH',
+                q: "Ba nguyên tắc “Hãy chậm lại – Kiểm tra ngay – Dừng lại, không gửi” có vai trò quan trọng trong việc phòng tránh lừa đảo trên không gian số. Hãy xác định các nhận định sau là Đúng (Đ) hay Sai (S).",
+                items: [
+                    { text: "“Hãy chậm lại” giúp người dùng không bị kẻ xấu gây áp lực tâm lí.", ans: true },
+                    { text: "“Kiểm tra ngay” là việc xác minh thông tin người gửi và nội dung yêu cầu.", ans: true },
+                    { text: "Chỉ cần áp dụng một trong ba nguyên tắc là có thể tránh được mọi hình thức lừa đảo.", ans: false },
+                    { text: "“Dừng lại, không gửi” giúp hạn chế việc cung cấp thông tin cá nhân và tài chính.", ans: true }
+                ],
+                exp: "Đáp án: Đ - Đ - S - Đ. Cần kết hợp đồng bộ cả ba nguyên tắc để phòng tránh lừa đảo hiệu quả."
+            },
+            {
+                origNum: 13, lesson: 9, type: 'tf', level: 'VD',
+                q: "Trong tình huống tham gia mạng xã hội và giao tiếp trên không gian số, hãy xác định các hành vi sau là Đúng (Đ) hay Sai (S).",
+                items: [
+                    { text: "Khi nhận được tin nhắn vay tiền từ tài khoản mang tên bạn bè, cần xác minh lại bằng cách liên hệ trực tiếp.", ans: true },
+                    { text: "Có thể chia sẻ hình ảnh riêng tư của bạn bè nếu không nhằm mục đích xấu.", ans: false },
+                    { text: "Khi nghi ngờ bị lừa đảo, cần báo cho ngân hàng hoặc cơ quan chức năng để được hỗ trợ.", ans: true },
+                    { text: "Sử dụng ngôn từ khiếm nhã trong tranh luận trên mạng là thể hiện quyền tự do ngôn luận.", ans: false }
+                ],
+                exp: "Đáp án: Đ - S - Đ - S. Phải xin phép trước khi đăng ảnh người khác và không dùng ngôn từ xúc phạm người khác."
+            },
+
+            // ================= BÀI 10: LƯU TRỮ DỮ LIỆU VÀ KHAI THÁC THÔNG TIN (Câu 14 - 26) =================
+            {
+                origNum: 14, lesson: 10, type: 'mc', level: 'NB',
+                q: "Lưu trữ dữ liệu là gì?",
+                options: ["Quá trình phân tích dữ liệu", "Quá trình ghi lại dữ liệu để sử dụng sau", "Quá trình so sánh dữ liệu", "Quá trình xóa dữ liệu không cần thiết"],
+                ans: 1,
+                exp: "Lưu trữ dữ liệu là hoạt động ghi lại dữ liệu vào vật mang tin (sổ sách, ổ đĩa...) để phục vụ khai thác sau này."
+            },
+            {
+                origNum: 15, lesson: 10, type: 'mc', level: 'NB',
+                q: "Hoạt động nào sau đây không thuộc cập nhật dữ liệu?",
+                options: ["Thêm dữ liệu", "Xóa dữ liệu", "Chỉnh sửa dữ liệu", "Thống kê dữ liệu"],
+                ans: 3,
+                exp: "Cập nhật dữ liệu gồm 3 thao tác: Thêm, Sửa, Xóa. Thống kê thuộc nhóm khai thác thông tin."
+            },
+            {
+                origNum: 16, lesson: 10, type: 'mc', level: 'NB',
+                q: "Truy xuất dữ liệu là hoạt động nào?",
+                options: ["Ghi dữ liệu vào sổ", "Thu thập dữ liệu ban đầu", "Sắp xếp, tìm kiếm, chọn lọc dữ liệu", "Xóa dữ liệu sai"],
+                ans: 2,
+                exp: "Truy xuất dữ liệu là việc tìm kiếm, sắp xếp, lọc ra các dữ liệu thỏa mãn tiêu chí đặt ra."
+            },
+            {
+                origNum: 17, lesson: 10, type: 'mc', level: 'NB',
+                q: "Ví dụ nào sau đây là thu thập dữ liệu tự động?",
+                options: ["Giáo viên nhập điểm bằng tay", "Ghi chép vào sổ", "Quét mã vạch tại siêu thị", "Viết danh sách học sinh"],
+                ans: 2,
+                exp: "Máy quét mã vạch tự động đọc mã sản phẩm và chuyển thẳng vào hệ thống máy tính."
+            },
+            {
+                origNum: 18, lesson: 10, type: 'mc', level: 'TH',
+                q: "Vì sao dữ liệu cần được cập nhật thường xuyên?",
+                options: ["Để giảm dung lượng lưu trữ", "Để đảm bảo thông tin chính xác và hữu ích", "Để dễ xóa dữ liệu cũ", "Để tăng số lượng dữ liệu"],
+                ans: 1,
+                exp: "Thực tế luôn biến động nên dữ liệu phải được cập nhật thường xuyên để phản ánh đúng thực trạng."
+            },
+            {
+                origNum: 19, lesson: 10, type: 'mc', level: 'TH',
+                q: "Hoạt động nào sau đây thể hiện khai thác thông tin từ dữ liệu?",
+                options: ["Nhập danh sách học sinh", "Thêm điểm cho học sinh", "Thống kê số học sinh giỏi, khá, trung bình", "Xóa dữ liệu sai"],
+                ans: 2,
+                exp: "Thống kê, tổng hợp số liệu giúp nhà quản lí nắm được tình hình học tập của học sinh."
+            },
+            {
+                origNum: 20, lesson: 10, type: 'mc', level: 'TH',
+                q: "Việc sắp xếp học sinh theo điểm trung bình nhằm mục đích gì?",
+                options: ["Lưu trữ dữ liệu lâu dài", "Cập nhật dữ liệu mới", "Khai thác thông tin phục vụ quản lí", "Thu thập dữ liệu ban đầu"],
+                ans: 2,
+                exp: "Sắp xếp điểm giúp dễ dàng xếp hạng, xét khen thưởng hoặc hỗ trợ học sinh yếu."
+            },
+            {
+                origNum: 21, lesson: 10, type: 'mc', level: 'VD',
+                q: "Nhà trường muốn chọn 3 học sinh có điểm Tin học cao nhất để dự thi học sinh giỏi. Cần thực hiện thao tác nào?",
+                options: ["Thêm dữ liệu", "Xóa dữ liệu", "Sắp xếp và chọn lọc dữ liệu", "Nhập dữ liệu tự động"],
+                ans: 2,
+                exp: "Sắp xếp giảm dần theo điểm Tin học và lọc lấy 3 học sinh đứng đầu."
+            },
+            {
+                origNum: 22, lesson: 10, type: 'mc', level: 'VD',
+                q: "Trong quản lí mượn/trả sách thư viện, thông tin nào không cần thiết để khai thác tình hình mượn sách?",
+                options: ["Tên sách", "Ngày mượn", "Ngày trả", "Màu bìa sách"],
+                ans: 3,
+                exp: "Màu bìa sách không phục vụ nghiệp vụ quản lí mượn, trả hay thống kê sách quá hạn."
+            },
+            {
+                origNum: 23, lesson: 10, type: 'mc', level: 'VD',
+                q: "Tại trạm bán xăng, dữ liệu về lượng xăng bán được thu thập chủ yếu bằng cách nào?",
+                options: ["Nhân viên ghi chép thủ công", "Hỏi khách hàng", "Thiết bị đo điện tử gắn trong cột bơm", "Nhập dữ liệu cuối ngày"],
+                ans: 2,
+                exp: "Cột bơm xăng điện tử tự động đo lưu lượng và ghi nhận số lít xăng đã bơm."
+            },
+            {
+                origNum: 24, lesson: 10, type: 'tf', level: 'NB',
+                q: "Cho các phát biểu sau về cập nhật dữ liệu, hãy cho biết phát biểu nào Đúng (Đ), Sai (S):",
+                items: [
+                    { text: "Cập nhật dữ liệu bao gồm thêm, xóa và chỉnh sửa dữ liệu.", ans: true },
+                    { text: "Cập nhật dữ liệu chỉ thực hiện khi dữ liệu bị sai.", ans: false },
+                    { text: "Cập nhật dữ liệu giúp đảm bảo thông tin chính xác và hữu ích.", ans: true },
+                    { text: "Thống kê dữ liệu là một hình thức cập nhật dữ liệu.", ans: false }
+                ],
+                exp: "Đáp án: Đ - S - Đ - S. Cập nhật thực hiện cả khi phát sinh dữ liệu mới hoặc thay đổi thực tế; thống kê là khai thác thông tin."
+            },
+            {
+                origNum: 25, lesson: 10, type: 'tf', level: 'TH',
+                q: "Cho các phát biểu sau về truy xuất dữ liệu và khai thác thông tin, hãy cho biết phát biểu nào Đúng (Đ), Sai (S):",
+                items: [
+                    { text: "Truy xuất dữ liệu là hoạt động tìm kiếm, sắp xếp và chọn lọc dữ liệu theo tiêu chí.", ans: true },
+                    { text: "Khai thác thông tin là việc nhập dữ liệu ban đầu vào máy tính.", ans: false },
+                    { text: "Thống kê số lượng học sinh giỏi là một dạng khai thác thông tin.", ans: true },
+                    { text: "Truy xuất dữ liệu không phục vụ cho các bài toán quản lí.", ans: false }
+                ],
+                exp: "Đáp án: Đ - S - Đ - S. Nhập dữ liệu ban đầu là thu thập dữ liệu; truy xuất dữ liệu phục vụ trực tiếp cho quản lí."
+            },
+            {
+                origNum: 26, lesson: 10, type: 'tf', level: 'VD',
+                q: "Xét tình huống: Nhà trường sử dụng phần mềm để quản lí điểm học sinh. Hãy cho biết các phát biểu sau Đúng (Đ) hay Sai (S):",
+                items: [
+                    { text: "Việc nhập điểm cho học sinh là hoạt động thu thập dữ liệu.", ans: true },
+                    { text: "Sắp xếp học sinh theo điểm trung bình để khen thưởng là truy xuất dữ liệu.", ans: true },
+                    { text: "Phân tích kết quả học tập để đánh giá chất lượng dạy học là khai thác thông tin.", ans: true },
+                    { text: "Ghi điểm vào sổ giấy không liên quan đến hoạt động quản lí dữ liệu.", ans: false }
+                ],
+                exp: "Đáp án: Đ - Đ - Đ - S. Ghi điểm vào sổ giấy cũng là một hình thức lưu trữ dữ liệu truyền thống phục vụ quản lí."
+            },
+
+            // ================= BÀI 11: CƠ SỞ DỮ LIỆU (Câu 27 - 39) =================
+            {
+                origNum: 27, lesson: 11, type: 'mc', level: 'NB',
+                q: "Khái niệm về cơ sở dữ liệu nào sau đây là đúng?",
+                options: [
+                    "Cơ sở dữ liệu là một tập hợp các thông tin có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.",
+                    "Cơ sở dữ liệu là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ trên một hệ thống máy tính có tổ chức.",
+                    "Cơ sở dữ liệu là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính.",
+                    "Cơ sở dữ liệu là một tập hợp các dữ liệu không liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính."
+                ],
+                ans: 2,
+                exp: "CSDL là một tập hợp các dữ liệu có liên quan với nhau, được lưu trữ một cách có tổ chức trên hệ thống máy tính."
+            },
+            {
+                origNum: 28, lesson: 11, type: 'mc', level: 'NB',
+                q: "Phát biểu sau đây nằm trong thuộc tính cơ bản nào của CSDL? “CSDL cần được tổ chức sao cho không phải ai cũng có quyền truy cập hay cập nhật dữ liệu”.",
+                options: ["Tính bảo mật và an toàn.", "Tính không dư thừa.", "Tính toàn vẹn.", "Tính nhất quán."],
+                ans: 0,
+                exp: "Việc kiểm soát phân quyền truy cập và cập nhật thuộc về Tính bảo mật và an toàn của CSDL."
+            },
+            {
+                origNum: 29, lesson: 11, type: 'mc', level: 'NB',
+                q: "Khi lưu trữ dữ liệu trên máy tính, cần phải tổ chức việc lưu trữ sao cho có thể hạn chế:",
+                options: [
+                    "Trùng lặp làm dư thừa thông tin, khắc phục những lỗi không nhất quán về dữ liệu.",
+                    "Trùng lặp làm dư thừa dữ liệu, khắc phục những lỗi không nhất quán về thông tin.",
+                    "Trùng lặp làm thiếu dữ liệu, khắc phục những lỗi không nhất quán về dữ liệu.",
+                    "Trùng lặp làm dư thừa dữ liệu, khắc phục những lỗi không nhất quán về dữ liệu."
+                ],
+                ans: 3,
+                exp: "Tổ chức CSDL nhằm hạn chế trùng lặp làm dư thừa dữ liệu và khắc phục lỗi không nhất quán về dữ liệu."
+            },
+            {
+                origNum: 30, lesson: 11, type: 'mc', level: 'NB',
+                q: "Một số thuộc tính cơ bản của CSDL bao gồm:",
+                options: [
+                    "Tính không dư thừa; tính độc lập, tính toàn vẹn, tính nhất quán, tính bảo mật và an toàn.",
+                    "Tính cấu trúc, tính không dư thừa, tính độc lập, tính toàn vẹn, tính nhất quán, tính bảo mật và an toàn.",
+                    "Tính cấu trúc, tính dư thừa, tính độc lập, tính toàn vẹn, tính nhất quán, tính bảo mật và an toàn.",
+                    "Tính cấu trúc, tính không dư thừa, tính độc lập, tính toàn phần, tính nhất quán, tính bảo mật và an toàn."
+                ],
+                ans: 1,
+                exp: "6 thuộc tính cơ bản của CSDL gồm: tính cấu trúc, tính không dư thừa, tính độc lập, tính toàn vẹn, tính nhất quán, tính bảo mật và an toàn."
+            },
+            {
+                origNum: 31, lesson: 11, type: 'mc', level: 'TH',
+                q: "Hệ thống nào dưới đây thường sử dụng CSDL để quản lý dữ liệu?",
+                options: [
+                    "Quản lý hồ sơ khách hàng của ngân hàng.",
+                    "Viết nhật ký cá nhân.",
+                    "Lưu trữ tài liệu văn bản trên ổ đĩa cứng.",
+                    "Tạo bảng tính đơn giản trong Excel."
+                ],
+                ans: 0,
+                exp: "Ngân hàng quản lý lượng dữ liệu khách hàng và giao dịch khổng lồ đòi hỏi CSDL chuyên nghiệp."
+            },
+            {
+                origNum: 32, lesson: 11, type: 'mc', level: 'TH',
+                q: "Việc lưu trữ dữ liệu điểm các môn học trên máy tính đòi hỏi cần có những phần mềm hỗ trợ … từ những dữ liệu ấy. Hãy điền vào dấu 3 chấm những từ còn thiếu.",
+                options: [
+                    "cập nhật điểm số và khai thác thông tin",
+                    "cập nhật thông tin điểm và khai thác dữ liệu",
+                    "cập nhật dữ liệu điểm và khai thác thông tin",
+                    "khai thác dữ liệu điểm và cập nhật thông tin"
+                ],
+                ans: 2,
+                exp: "Theo SGK Tin học 11: phần mềm hỗ trợ 'cập nhật dữ liệu điểm và khai thác thông tin' từ những dữ liệu ấy."
+            },
+            {
+                origNum: 33, lesson: 11, type: 'mc', level: 'TH',
+                q: "Cơ sở dữ liệu nào sau đây cần đảm bảo tính nhất quán dữ liệu cao?",
+                options: [
+                    "Hệ thống quản lý thư viện.",
+                    "Ứng dụng lịch cá nhân.",
+                    "Quản lý điểm thi của học sinh.",
+                    "Tài khoản ngân hàng trực tuyến."
+                ],
+                ans: 3,
+                exp: "Các giao dịch tài chính ngân hàng trực tuyến đòi hỏi tính nhất quán tuyệt đối ngay lập tức."
+            },
+            {
+                origNum: 34, lesson: 11, type: 'mc', level: 'VD',
+                q: "Trong CSDL, khi có sự cố trong quá trình cập nhật dữ liệu, tính nhất quán đảm bảo rằng:",
+                options: [
+                    "Dữ liệu vẫn được cập nhật đúng cách, ngay cả khi có sự cố.",
+                    "Dữ liệu bị xóa nếu gặp sự cố.",
+                    "Phần mềm sẽ tự động khôi phục dữ liệu.",
+                    "Người dùng phải cập nhật lại toàn bộ dữ liệu từ đầu."
+                ],
+                ans: 0,
+                exp: "Tính nhất quán đảm bảo dữ liệu luôn đúng đắn và thống nhất sau mọi thao tác cập nhật, kể cả khi gặp sự cố giữa chừng."
+            },
+            {
+                origNum: 35, lesson: 11, type: 'mc', level: 'VD',
+                q: "Trong giao dịch chuyển tiền, số tiền đã bị trừ bớt trong tài khoản chuyển đi nhưng lại chưa xuất hiện trong tài khoản nhận về. Trường hợp này vi phạm thuộc tính cơ bản nào của CSDL?",
+                options: ["Tính độc lập.", "Tính an toàn và bảo mật thông tin.", "Tính nhất quán.", "Tính toàn vẹn."],
+                ans: 2,
+                exp: "Tổng số tiền giữa hai tài khoản bị sai lệch trong quá trình giao dịch là vi phạm Tính nhất quán."
+            },
+            {
+                origNum: 36, lesson: 11, type: 'mc', level: 'VD',
+                q: "Chọn phát biểu đúng trong các phát biểu sau:",
+                options: [
+                    "Khi lưu trữ dữ liệu trên máy tính, cần phải lưu trữ bảng điểm lớp học do bảng này cần thiết cho giáo viên chủ nhiệm và học sinh của lớp.",
+                    "Khi lưu trữ dữ liệu trên máy tính, cần phải lưu trữ bảng điểm lớp học do bảng này chỉ là một khung nhìn tổng hợp từ dữ liệu cơ sở bằng cách ghép các bảng điểm môn học.",
+                    "Khi lưu trữ dữ liệu trên giấy (phiếu điểm), không cần lưu trữ bảng điểm lớp học do bảng này chỉ là một khung nhìn tổng hợp từ dữ liệu cơ sở bằng cách ghép các bảng điểm môn học.",
+                    "Khi lưu trữ dữ liệu trên máy tính, không cần lưu trữ bảng điểm lớp học do bảng này chỉ là một khung nhìn tổng hợp từ dữ liệu cơ sở bằng cách ghép các bảng điểm môn học."
+                ],
+                ans: 3,
+                exp: "Để tránh dư thừa dữ liệu, trên máy tính không cần lưu riêng bảng điểm tổng hợp lớp học mà có thể truy xuất ghép từ các bảng điểm môn học."
+            },
+            {
+                origNum: 37, lesson: 11, type: 'tf', level: 'NB',
+                q: "Điều nào sau đây là lý do chính cần tổ chức lưu trữ dữ liệu dưới dạng cơ sở dữ liệu (CSDL)? Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "CSDL cho phép lưu trữ dữ liệu trên giấy một cách khoa học.", ans: false },
+                    { text: "CSDL giúp giảm trùng lặp và đảm bảo tính nhất quán của dữ liệu.", ans: true },
+                    { text: "CSDL được thiết kế để chỉ phục vụ cho một người dùng duy nhất tại một thời điểm.", ans: false },
+                    { text: "CSDL là phương tiện lưu trữ dữ liệu lớn, giúp khai thác dữ liệu hiệu quả hơn.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - S - Đ. CSDL lưu trữ trên máy tính và phục vụ đồng thời nhiều người dùng."
+            },
+            {
+                origNum: 38, lesson: 11, type: 'tf', level: 'TH',
+                q: "Tính độc lập dữ liệu trong cơ sở dữ liệu (CSDL) được hiểu là gì? Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "Dữ liệu trong CSDL không phụ thuộc vào phần mềm ứng dụng.", ans: true },
+                    { text: "Mọi người dùng đều có thể sửa đổi dữ liệu trong CSDL mà không cần phần mềm.", ans: false },
+                    { text: "Việc thay đổi cấu trúc dữ liệu không ảnh hưởng đến các mô đun phần mềm đã phát triển.", ans: true },
+                    { text: "CSDL cho phép người dùng truy cập và cập nhật dữ liệu mà không cần biết cách tổ chức dữ liệu.", ans: true }
+                ],
+                exp: "Đáp án: Đ - S - Đ - Đ. Người dùng vẫn phải truy cập CSDL thông qua phần mềm ứng dụng hoặc hệ QTCSDL."
+            },
+            {
+                origNum: 39, lesson: 11, type: 'tf', level: 'VD',
+                q: "Một doanh nghiệp quyết định chuyển toàn bộ dữ liệu quản lý nhân sự từ các tệp văn bản rời rạc sang một Hệ quản trị Cơ sở dữ liệu có cấu trúc chặt chẽ và rõ ràng. Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "Việc định nghĩa cấu trúc rõ ràng giúp loại bỏ hoàn toàn tình trạng dư thừa dữ liệu, đảm bảo mỗi thông tin chỉ được lưu trữ duy nhất một lần.", ans: false },
+                    { text: "Cấu trúc dữ liệu xác định cho phép thiết lập các ràng buộc toàn vẹn, giúp ngăn chặn việc nhập sai định dạng hoặc dữ liệu mâu thuẫn.", ans: true },
+                    { text: "Khi dữ liệu có cấu trúc, việc thay đổi cách lưu trữ vật lý trong ổ cứng sẽ bắt buộc doanh nghiệp phải sửa đổi lại toàn bộ các phần mềm ứng dụng đang dùng.", ans: false },
+                    { text: "Cấu trúc dữ liệu thống nhất là điều kiện cần để thực hiện các câu truy vấn phức tạp, giúp trích xuất thông tin nhanh chóng từ nhiều bảng khác nhau.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - S - Đ. CSDL hạn chế tối đa dư thừa (không phải loại bỏ tuyệt đối mọi trường hợp) và đảm bảo tính độc lập dữ liệu vật lý."
+            },
+
+            // ================= BÀI 12: HỆ QUẢN TRỊ CSDL VÀ HỆ CSDL (Câu 40 - 52) =================
+            {
+                origNum: 40, lesson: 12, type: 'mc', level: 'NB',
+                q: "Hệ quản trị cơ sở dữ liệu (DBMS) có chức năng gì?",
+                options: [
+                    "Cung cấp công cụ tạo lập cơ sở dữ liệu, kiểm soát quyền truy cập dữ liệu và sao lưu dự phòng.",
+                    "Cung cấp công cụ tạo lập cơ sở dữ liệu, cập nhật và truy xuất dữ liệu.",
+                    "Cập nhật và truy xuất dữ liệu, kiểm soát quyền truy cập dữ liệu và sao lưu dự phòng.",
+                    "Cung cấp công cụ tạo lập cơ sở dữ liệu, cập nhật và truy xuất dữ liệu, kiểm soát quyền truy cập dữ liệu và sao lưu dự phòng."
+                ],
+                ans: 3,
+                exp: "Hệ QTCSDL bao gồm đầy đủ 3 nhóm chức năng: Tạo lập CSDL; Cập nhật & truy xuất dữ liệu; Kiểm soát quyền truy cập & sao lưu dự phòng."
+            },
+            {
+                origNum: 41, lesson: 12, type: 'mc', level: 'NB',
+                q: "Chức năng nào sau đây thuộc nhóm chức năng định nghĩa dữ liệu của hệ QTCSDL?",
+                options: [
+                    "Khai báo cơ sở dữ liệu với tên gọi xác định.",
+                    "Thêm, sửa, xóa dữ liệu trong bảng.",
+                    "Sao lưu và khôi phục dữ liệu.",
+                    "Truy xuất dữ liệu theo tiêu chí khác nhau."
+                ],
+                ans: 0,
+                exp: "Khai báo tên CSDL, cấu trúc bảng, kiểu dữ liệu thuộc nhóm chức năng định nghĩa dữ liệu."
+            },
+            {
+                origNum: 42, lesson: 12, type: 'mc', level: 'NB',
+                q: "Hệ QTCSDL hỗ trợ người dùng truy xuất dữ liệu bằng cách nào?",
+                options: [
+                    "Cung cấp giao diện lập trình ứng dụng cho người dùng cuối.",
+                    "Thực hiện truy vấn theo các tiêu chí khác nhau.",
+                    "Cài đặt ràng buộc toàn vẹn dữ liệu.",
+                    "Thực hiện sao lưu dữ liệu."
+                ],
+                ans: 1,
+                exp: "Hệ QTCSDL cho phép viết câu truy vấn để tìm kiếm, lọc và tổng hợp dữ liệu theo tiêu chí."
+            },
+            {
+                origNum: 43, lesson: 12, type: 'mc', level: 'NB',
+                q: "Trong hệ cơ sở dữ liệu tập trung, dữ liệu được lưu trữ ở đâu?",
+                options: [
+                    "Trên nhiều máy tính ở các địa điểm khác nhau.",
+                    "Trên một máy tính duy nhất.",
+                    "Trên nhiều máy chủ ở các quốc gia khác nhau.",
+                    "Trên các máy trạm và máy chủ riêng biệt."
+                ],
+                ans: 1,
+                exp: "Hệ CSDL tập trung lưu trữ toàn bộ dữ liệu tại một máy tính (hoặc một hệ thống máy chủ) duy nhất."
+            },
+            {
+                origNum: 44, lesson: 12, type: 'mc', level: 'TH',
+                q: "Ưu điểm của hệ cơ sở dữ liệu phân tán là gì?",
+                options: [
+                    "Khó khăn trong việc đảm bảo tính nhất quán và bảo mật dữ liệu.",
+                    "Chi phí duy trì thấp.",
+                    "Tính sẵn sàng và độ tin cậy cao hơn.",
+                    "Không cần bổ sung thêm trạm dữ liệu khi mở rộng."
+                ],
+                ans: 2,
+                exp: "Nếu một trạm dữ liệu gặp sự cố, các trạm khác vẫn hoạt động bình thường nên độ tin cậy và tính sẵn sàng cao."
+            },
+            {
+                origNum: 45, lesson: 12, type: 'mc', level: 'TH',
+                q: "Chức năng sao lưu dự phòng của hệ QTCSDL nhằm mục đích gì?",
+                options: [
+                    "Giảm thiểu chi phí lưu trữ.",
+                    "Đảm bảo dữ liệu không bị mất mát trong trường hợp sự cố.",
+                    "Tăng tốc độ truy xuất dữ liệu.",
+                    "Hỗ trợ người dùng thao tác dữ liệu dễ dàng hơn."
+                ],
+                ans: 1,
+                exp: "Sao lưu dự phòng giúp khôi phục lại dữ liệu nguyên vẹn khi phần cứng hư hỏng hoặc gặp sự cố."
+            },
+            {
+                origNum: 46, lesson: 12, type: 'mc', level: 'TH',
+                q: "Hệ cơ sở dữ liệu tập trung có nhược điểm nào sau đây?",
+                options: [
+                    "Khó khăn trong việc mở rộng khi cần thêm máy trạm.",
+                    "Chi phí bảo trì thấp.",
+                    "Dễ dàng đảm bảo tính nhất quán của dữ liệu.",
+                    "Tăng tính bảo mật dữ liệu."
+                ],
+                ans: 0,
+                exp: "Khi lượng người dùng và dữ liệu tăng lớn, việc nâng cấp mở rộng hệ thống tập trung gặp nhiều hạn chế và dễ nghẽn cổ chai."
+            },
+            {
+                origNum: 47, lesson: 12, type: 'mc', level: 'VD',
+                q: "Một trường học đang quản lý thông tin học sinh bằng nhiều tệp văn bản riêng lẻ theo từng lớp. Khi chuyển sang dùng Hệ quản trị CSDL, lợi ích nào sau đây phản ánh đúng nhất mục đích của việc chuyển đổi?",
+                options: [
+                    "Giảm hoàn toàn dung lượng lưu trữ trên ổ cứng",
+                    "Tăng khả năng nhập dữ liệu thủ công nhanh hơn",
+                    "Đảm bảo dữ liệu nhất quán, hạn chế trùng lặp và dễ truy vấn",
+                    "Không cần xây dựng cấu trúc dữ liệu từ đầu"
+                ],
+                ans: 2,
+                exp: "Dùng hệ QTCSDL giúp chuẩn hóa dữ liệu tập trung, tránh trùng lặp giữa các tệp và truy vấn thống kê nhanh chóng."
+            },
+            {
+                origNum: 48, lesson: 12, type: 'mc', level: 'VD',
+                q: "Một hệ thống thương mại điện tử lưu trữ dữ liệu tại nhiều máy chủ ở các khu vực địa lí khác nhau, mỗi máy chủ quản lí một phần dữ liệu và có thể phối hợp xử lí truy vấn chung. Hệ thống này phù hợp nhất với loại cơ sở dữ liệu nào?",
+                options: [
+                    "Cơ sở dữ liệu tập trung",
+                    "Cơ sở dữ liệu phân tán",
+                    "Cơ sở dữ liệu quản lí cục bộ",
+                    "Cơ sở dữ liệu cá nhân"
+                ],
+                ans: 1,
+                exp: "Dữ liệu đặt trên nhiều máy chủ phân bố ở các vùng địa lí khác nhau nhưng phối hợp thành một hệ thống thống nhất là CSDL phân tán."
+            },
+            {
+                origNum: 49, lesson: 12, type: 'mc', level: 'VD',
+                q: "Một ngân hàng có nhiều chi nhánh trên toàn quốc. Dữ liệu khách hàng được lưu tại máy chủ trung tâm, nhưng các chi nhánh đều có thể xử lí giao dịch tại chỗ và đồng bộ kết quả về trung tâm. Mô hình tổ chức dữ liệu nào đang được sử dụng?",
+                options: [
+                    "Cơ sở dữ liệu phân tán",
+                    "Cơ sở dữ liệu cục bộ",
+                    "Cơ sở dữ liệu quản lý tập trung nhưng xử lí phân tán",
+                    "Cơ sở dữ liệu độc lập"
+                ],
+                ans: 2,
+                exp: "Dữ liệu gốc lưu tập trung tại hội sở trung tâm nhưng các chi nhánh thực hiện giao dịch từ xa là mô hình quản lý tập trung, xử lí phân tán."
+            },
+            {
+                origNum: 50, lesson: 12, type: 'tf', level: 'NB',
+                q: "Chức năng nào KHÔNG phải là chức năng của hệ quản trị cơ sở dữ liệu (DBMS)? Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "Cung cấp công cụ tạo lập cơ sở dữ liệu.", ans: true },
+                    { text: "Hỗ trợ truy vấn dữ liệu từ cơ sở dữ liệu.", ans: true },
+                    { text: "Bảo đảm an toàn và bảo mật cho dữ liệu.", ans: true },
+                    { text: "Thay thế hoàn toàn Hệ điều hành trong việc quản lý tài nguyên máy tính.", ans: false }
+                ],
+                exp: "Đáp án: Đ - Đ - Đ - S. Hệ QTCSDL chạy trên nền tảng của Hệ điều hành chứ không thay thế Hệ điều hành."
+            },
+            {
+                origNum: 51, lesson: 12, type: 'tf', level: 'TH',
+                q: "Điểm mạnh của hệ cơ sở dữ liệu phân tán so với hệ cơ sở dữ liệu tập trung là gì? Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "Tính nhất quán và bảo mật dữ liệu tốt hơn.", ans: false },
+                    { text: "Dễ dàng mở rộng hệ thống mà không ảnh hưởng đến hoạt động.", ans: true },
+                    { text: "Chi phí bảo trì và duy trì thấp hơn.", ans: false },
+                    { text: "Việc triển khai và thiết kế đơn giản hơn.", ans: false }
+                ],
+                exp: "Đáp án: S - Đ - S - S. CSDL phân tán dễ mở rộng và chịu lỗi tốt nhưng thiết kế phức tạp, chi phí cao và khó bảo mật/đồng bộ hơn."
+            },
+            {
+                origNum: 52, lesson: 12, type: 'tf', level: 'VD',
+                q: "Một trường học triển khai Hệ cơ sở dữ liệu để quản lý điểm học sinh. Hệ thống này bao gồm CSDL điểm, Hệ quản trị CSDL (DBMS) và các phần mềm ứng dụng tra cứu điểm trực tuyến. Chọn đúng sai cho mỗi ý sau.",
+                items: [
+                    { text: "Khi nhà trường thay đổi hệ quản trị CSDL từ Microsoft Access sang SQL Server để phục vụ nhiều người dùng hơn, toàn bộ dữ liệu trong CSDL cũ sẽ bị mất và không thể chuyển đổi sang hệ thống mới.", ans: false },
+                    { text: "Phần mềm tra cứu điểm thi trực tuyến đóng vai trò là \"phần mềm khách\", giúp người dùng gửi yêu cầu đến \"phần mềm chủ\" (Hệ quản trị CSDL) để nhận kết quả mà không cần biết cấu trúc chi tiết của các tệp dữ liệu.", ans: true },
+                    { text: "Việc phân quyền cho giáo viên chỉ được sửa điểm môn mình dạy, còn học sinh chỉ được xem điểm là chức năng thuộc nhóm chức năng bảo mật và an toàn của Hệ quản trị CSDL.", ans: true },
+                    { text: "Hệ cơ sở dữ liệu của nhà trường được gọi là hệ CSDL tập trung nếu toàn bộ dữ liệu và các thành phần của hệ thống được lưu trữ và vận hành trên một máy chủ duy nhất.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - Đ - Đ. Dữ liệu hoàn toàn có thể kết xuất (export) và chuyển đổi sang hệ QTCSDL mới."
+            },
+
+            // ================= BÀI 13: CƠ SỞ DỮ LIỆU QUAN HỆ (Câu 53 - 65) =================
+            {
+                origNum: 53, lesson: 13, type: 'mc', level: 'NB',
+                q: "Cơ sở dữ liệu quan hệ là gì?",
+                options: [
+                    "CSDL lưu trữ dữ liệu dưới dạng tệp tin rời rạc",
+                    "CSDL tổ chức dữ liệu theo dạng bảng có quan hệ với nhau",
+                    "CSDL không có mối liên hệ giữa các dữ liệu",
+                    "CSDL chỉ dùng để lưu trữ văn bản"
+                ],
+                ans: 1,
+                exp: "CSDL quan hệ tổ chức dữ liệu thành các bảng (quan hệ) liên kết với nhau thông qua các trường khóa."
+            },
+            {
+                origNum: 54, lesson: 13, type: 'mc', level: 'NB',
+                q: "Khoá chính trong một bảng là:",
+                options: [
+                    "Trường có thể chứa giá trị trùng lặp",
+                    "Trường dùng để mô tả dữ liệu",
+                    "Trường xác định duy nhất mỗi bản ghi",
+                    "Trường chỉ chứa dữ liệu văn bản"
+                ],
+                ans: 2,
+                exp: "Khóa chính (Primary Key) không được trùng lặp và không được để trống (NULL), dùng để phân biệt duy nhất từng bản ghi."
+            },
+            {
+                origNum: 55, lesson: 13, type: 'mc', level: 'NB',
+                q: "Khoá ngoài là gì?",
+                options: [
+                    "Trường xác định duy nhất bản ghi trong bảng",
+                    "Trường liên kết với khoá chính của bảng khác",
+                    "Trường không có giá trị",
+                    "Trường chỉ dùng cho văn bản"
+                ],
+                ans: 1,
+                exp: "Khóa ngoài (Foreign Key) là trường ở bảng này tham chiếu tới khóa chính của bảng khác để tạo liên kết."
+            },
+            {
+                origNum: 56, lesson: 13, type: 'mc', level: 'NB',
+                q: "Liên kết dữ liệu trong cơ sở dữ liệu quan hệ là:",
+                options: [
+                    "Lưu trữ dữ liệu trong một bảng",
+                    "Gộp tất cả bảng thành một bảng",
+                    "Sử dụng khoá ngoài để kết nối các bảng",
+                    "Xóa dữ liệu trong bảng"
+                ],
+                ans: 2,
+                exp: "Các bảng kết nối với nhau thông qua cặp khóa chính – khóa ngoài."
+            },
+            {
+                origNum: 57, lesson: 13, type: 'mc', level: 'TH',
+                q: "Trong một bảng dữ liệu, mỗi hàng được gọi là:",
+                options: ["Trường", "Bản ghi", "Khoá", "Kiểu dữ liệu"],
+                ans: 1,
+                exp: "Mỗi hàng là một bản ghi (Record / Bộ), mỗi cột là một trường (Field / Thuộc tính)."
+            },
+            {
+                origNum: 58, lesson: 13, type: 'mc', level: 'TH',
+                q: "Kiểu dữ liệu nào không cho phép nhập số?",
+                options: ["Số nguyên", "Số thập phân", "Văn bản", "Ngày tháng"],
+                ans: 3,
+                exp: "Theo đáp án đề cương: kiểu Ngày tháng (DATE) yêu cầu định dạng ngày/tháng/năm chuẩn, không nhập số tự do (trong khi kiểu Văn bản vẫn cho phép nhập các kí tự chữ số như số điện thoại, CCCD)."
+            },
+            {
+                origNum: 59, lesson: 13, type: 'mc', level: 'TH',
+                q: "Mục đích chính của việc sử dụng khoá chính trong bảng là gì?",
+                options: [
+                    "Liên kết dữ liệu giữa các bảng",
+                    "Xác định duy nhất mỗi bản ghi",
+                    "Tiết kiệm dung lượng lưu trữ",
+                    "Trang trí dữ liệu cho dễ nhìn"
+                ],
+                ans: 1,
+                exp: "Khóa chính đảm bảo mỗi dòng dữ liệu (bản ghi) trong bảng là duy nhất, không bị trùng lặp."
+            },
+            {
+                origNum: 60, lesson: 13, type: 'mc', level: 'VD',
+                q: "Khi thiết kế cơ sở dữ liệu quản lý học sinh và lớp học, khoá ngoài nên dùng khi:",
+                options: [
+                    "Phân biệt các học sinh trong cùng một lớp",
+                    "Kết nối bảng Học sinh với bảng Lớp",
+                    "Lưu trữ tên học sinh",
+                    "Lưu trữ điểm số"
+                ],
+                ans: 1,
+                exp: "Đặt trường Mã lớp làm khóa ngoài trong bảng Học sinh để liên kết với khóa chính Mã lớp của bảng Lớp."
+            },
+            {
+                origNum: 61, lesson: 13, type: 'mc', level: 'VD',
+                q: "Vì sao nên sử dụng nhiều bảng trong cơ sở dữ liệu thay vì một bảng lớn?",
+                options: [
+                    "Để giảm thời gian nhập dữ liệu",
+                    "Để dễ quản lý, bảo trì và tránh dư thừa dữ liệu",
+                    "Để tăng dung lượng lưu trữ",
+                    "Để tránh sử dụng khoá"
+                ],
+                ans: 1,
+                exp: "Tách thành các bảng theo từng đối tượng giúp tránh lặp lại thông tin nhiều lần và dễ cập nhật, bảo trì."
+            },
+            {
+                origNum: 62, lesson: 13, type: 'mc', level: 'VD',
+                q: "Một bảng trong cơ sở dữ liệu quan hệ có thể có:",
+                options: ["Nhiều khoá chính", "Không cần khoá chính", "Chỉ một khoá chính", "Tối đa hai khoá chính"],
+                ans: 2,
+                exp: "Mỗi bảng chỉ có duy nhất một khóa chính (khóa chính có thể gồm 1 trường hoặc tổ hợp nhiều trường)."
+            },
+            {
+                origNum: 63, lesson: 13, type: 'tf', level: 'NB',
+                q: "Cho các nhận định sau về cơ sở dữ liệu quan hệ. Hãy xác định mỗi nhận định là Đúng (Đ) hay Sai (S):",
+                items: [
+                    { text: "Cơ sở dữ liệu quan hệ là cơ sở dữ liệu lưu trữ dữ liệu dưới dạng các bảng.", ans: true },
+                    { text: "Trong cơ sở dữ liệu quan hệ, mỗi bảng thường chỉ lưu trữ một đối tượng cụ thể.", ans: true },
+                    { text: "Mô hình dữ liệu quan hệ không cho phép các bảng có liên hệ với nhau.", ans: false },
+                    { text: "Mỗi cột trong bảng được gọi là một trường (thuộc tính).", ans: true }
+                ],
+                exp: "Đáp án: Đ - Đ - S - Đ. Các bảng trong CSDL quan hệ liên kết chặt chẽ với nhau qua khóa ngoài."
+            },
+            {
+                origNum: 64, lesson: 13, type: 'tf', level: 'TH',
+                q: "Xét các nhận định sau về khóa chính và khóa ngoài trong cơ sở dữ liệu quan hệ:",
+                items: [
+                    { text: "Khóa chính là trường hoặc nhóm trường dùng để phân biệt các bản ghi trong một bảng.", ans: true },
+                    { text: "Trong một bảng, có thể có nhiều khóa chính cùng lúc.", ans: false },
+                    { text: "Khóa ngoài của một bảng là khóa chính của chính bảng đó.", ans: false },
+                    { text: "Khóa ngoài được dùng để tạo liên kết dữ liệu giữa các bảng.", ans: true }
+                ],
+                exp: "Đáp án: Đ - S - S - Đ. Mỗi bảng chỉ có 1 khóa chính; khóa ngoài tham chiếu tới khóa chính của bảng khác."
+            },
+            {
+                origNum: 65, lesson: 13, type: 'tf', level: 'VD',
+                q: "Cho hai bảng trong một cơ sở dữ liệu quản lý âm nhạc: Bảng Ca sĩ có khóa chính là Mã ca sĩ. Bảng Bản thu âm có trường Mã ca sĩ dùng để xác định ca sĩ thể hiện bản thu âm. Hãy đánh giá tính đúng/sai của các nhận định sau:",
+                items: [
+                    { text: "Trường Mã ca sĩ trong bảng Bản thu âm là khóa ngoài.", ans: true },
+                    { text: "Nhờ khóa ngoài, có thể liên kết bảng Bản thu âm với bảng Ca sĩ.", ans: true },
+                    { text: "Không thể ghép dữ liệu giữa hai bảng nếu không có khóa chính.", ans: false },
+                    { text: "Liên kết dữ liệu giúp truy xuất thông tin đầy đủ và tránh dư thừa dữ liệu.", ans: true }
+                ],
+                exp: "Đáp án: Đ - Đ - S - Đ. Câu lệnh JOIN vẫn có thể ghép bảng dựa trên điều kiện cột chung, nhưng khóa chính/ngoài đảm bảo tính toàn vẹn tham chiếu."
+            },
+
+            // ================= BÀI 14: SQL - NGÔN NGỮ TRUY VẤN CÓ CẤU TRÚC (Câu 66 - 78) =================
+            {
+                origNum: 66, lesson: 14, type: 'mc', level: 'NB',
+                q: "Ngôn ngữ SQL bao gồm những thành phần nào sau đây?",
+                options: ["DDL, DML, DCL", "DDL, DML, HTML", "DDL, CSS, DCL", "DML, DCL, XML"],
+                ans: 0,
+                exp: "SQL gồm 3 thành phần: DDL (định nghĩa dữ liệu), DML (thao tác dữ liệu) và DCL (kiểm soát dữ liệu)."
+            },
+            {
+                origNum: 67, lesson: 14, type: 'mc', level: 'NB',
+                q: "Câu lệnh SQL nào được sử dụng để tạo một bảng mới?",
+                options: ["CREATE TABLE", "INSERT INTO", "UPDATE TABLE", "DELETE TABLE"],
+                ans: 0,
+                exp: "Cú pháp tạo bảng mới là CREATE TABLE <tên_bảng> (...)."
+            },
+            {
+                origNum: 68, lesson: 14, type: 'mc', level: 'NB',
+                q: "Câu lệnh SQL nào được sử dụng để thêm dữ liệu vào một bảng?",
+                options: ["CREATE TABLE", "INSERT INTO", "SELECT FROM", "DELETE FROM"],
+                ans: 1,
+                exp: "Cú pháp thêm bản ghi mới là INSERT INTO <tên_bảng> VALUES (...)."
+            },
+            {
+                origNum: 69, lesson: 14, type: 'mc', level: 'NB',
+                q: "Câu truy vấn nào sau đây dùng để truy xuất tất cả các dòng trong bảng với một điều kiện cụ thể?",
+                options: [
+                    "SELECT * FROM bảng WHERE điều kiện",
+                    "SELECT * FROM bảng",
+                    "DELETE FROM bảng WHERE điều kiện",
+                    "UPDATE bảng SET cột = giá trị WHERE điều kiện"
+                ],
+                ans: 0,
+                exp: "SELECT * lấy tất cả các cột, mệnh đề WHERE lọc các dòng thỏa mãn điều kiện."
+            },
+            {
+                origNum: 70, lesson: 14, type: 'mc', level: 'TH',
+                q: "Câu lệnh SQL nào sau đây được sử dụng để xóa các dòng dữ liệu trong bảng?",
+                options: [
+                    "DELETE FROM bảng",
+                    "UPDATE bảng SET cột = giá trị",
+                    "DROP TABLE bảng",
+                    "TRUNCATE TABLE bảng"
+                ],
+                ans: 0,
+                exp: "DELETE FROM <tên_bảng> [WHERE điều kiện] dùng để xóa các dòng dữ liệu (còn DROP TABLE xóa luôn cả cấu trúc bảng)."
+            },
+            {
+                origNum: 71, lesson: 14, type: 'mc', level: 'TH',
+                q: "Trong SQL, lệnh GRANT được sử dụng để làm gì?",
+                options: [
+                    "Cấp quyền truy cập cho người dùng",
+                    "Thu hồi quyền truy cập của người dùng",
+                    "Tạo mới bảng",
+                    "Xóa bảng"
+                ],
+                ans: 0,
+                exp: "GRANT dùng để cấp quyền thao tác trên CSDL/bảng cho tài khoản người dùng."
+            },
+            {
+                origNum: 72, lesson: 14, type: 'mc', level: 'TH',
+                q: "Trong SQL, lệnh REVOKE được sử dụng để làm gì?",
+                options: [
+                    "Cấp quyền truy cập cho người dùng",
+                    "Cấp quyền thiết lập cho người dùng",
+                    "Thu hồi quyền truy cập",
+                    "Thu hồi quyền sửa chữa bảng"
+                ],
+                ans: 2,
+                exp: "REVOKE dùng để thu hồi lại các quyền đã cấp cho người dùng."
+            },
+            {
+                origNum: 73, lesson: 14, type: 'mc', level: 'VD',
+                q: "Ngôn ngữ truy vấn cung cấp một ngôn ngữ bao hàm toàn diện để:",
+                options: [
+                    "Tạo lập cơ sở dữ liệu",
+                    "Chèn, xóa, thay đổi dữ liệu trong bảng",
+                    "Truy cập dữ liệu trong bảng",
+                    "Tạo lập, lưu trữ, cập nhật và truy xuất dữ liệu"
+                ],
+                ans: 3,
+                exp: "SQL bao quát toàn bộ quy trình từ tạo lập, lưu trữ, cập nhật đến truy xuất và phân quyền dữ liệu."
+            },
+            {
+                origNum: 74, lesson: 14, type: 'mc', level: 'VD',
+                q: "Thành phần nào của SQL cung cấp các câu truy vấn cập nhật và truy xuất dữ liệu?",
+                options: ["DCL", "DDL", "DML", "DSL"],
+                ans: 2,
+                exp: "DML (Data Manipulation Language) gồm SELECT, INSERT, UPDATE, DELETE dùng để truy xuất và cập nhật dữ liệu."
+            },
+            {
+                origNum: 75, lesson: 14, type: 'mc', level: 'VD',
+                q: "Thành phần nào của SQL cung cấp các câu truy vấn kiểm soát quyền người dùng với cơ sở dữ liệu?",
+                options: ["DDL", "DCL", "DML", "DSL"],
+                ans: 1,
+                exp: "DCL (Data Control Language) gồm GRANT và REVOKE dùng để kiểm soát quyền truy cập."
+            },
+            {
+                origNum: 76, lesson: 14, type: 'tf', level: 'NB',
+                q: "Ngôn ngữ SQL và các thành phần của SQL. Hãy xác định Đúng (Đ) hoặc Sai (S) cho mỗi nhận định sau:",
+                items: [
+                    { text: "SQL là ngôn ngữ truy vấn có cấu trúc, được dùng để tạo lập, cập nhật và truy xuất dữ liệu trong cơ sở dữ liệu.", ans: true },
+                    { text: "SQL chỉ được dùng để truy xuất dữ liệu, không dùng để tạo hoặc thay đổi cấu trúc bảng.", ans: false },
+                    { text: "SQL gồm ba thành phần chính là DDL, DML và DCL.", ans: true },
+                    { text: "SQL chỉ hoạt động độc lập, không được các hệ quản trị cơ sở dữ liệu hỗ trợ.", ans: false }
+                ],
+                exp: "Đáp án: Đ - S - Đ - S. SQL có nhóm DDL để tạo/sửa cấu trúc bảng và là ngôn ngữ tiêu chuẩn được hầu hết các hệ QTCSDL hỗ trợ."
+            },
+            {
+                origNum: 77, lesson: 14, type: 'tf', level: 'TH',
+                q: "Khởi tạo cơ sở dữ liệu và bảng dữ liệu bằng SQL. Hãy xác định Đúng (Đ) hoặc Sai (S) cho mỗi nhận định sau:",
+                items: [
+                    { text: "Câu lệnh CREATE DATABASE được dùng để tạo mới một cơ sở dữ liệu.", ans: true },
+                    { text: "Tên cơ sở dữ liệu và tên bảng có thể chứa ký tự trống và ký tự đặc biệt.", ans: false },
+                    { text: "Lệnh ALTER TABLE cho phép thay đổi cấu trúc bảng, bao gồm thêm khóa chính hoặc khóa ngoài.", ans: true },
+                    { text: "Việc tạo bảng dữ liệu chỉ có thể thực hiện trước khi tạo cơ sở dữ liệu.", ans: false }
+                ],
+                exp: "Đáp án: Đ - S - Đ - S. Tên CSDL/bảng viết liền không dấu, không chứa kí tự đặc biệt; phải tạo CSDL trước rồi mới tạo bảng bên trong."
+            },
+            {
+                origNum: 78, lesson: 14, type: 'tf', level: 'VD',
+                q: "Cập nhật, truy xuất dữ liệu và kiểm soát quyền truy cập. Hãy xác định Đúng (Đ) hoặc Sai (S) cho mỗi nhận định sau:",
+                items: [
+                    { text: "Để lấy tất cả các dòng dữ liệu từ một bảng, có thể sử dụng câu lệnh SELECT * FROM &lt;tên_bảng&gt;.", ans: true },
+                    { text: "Lệnh INSERT INTO được sử dụng để cập nhật (sửa) dữ liệu đã có trong bảng.", ans: false },
+                    { text: "Lệnh DELETE FROM &lt;tên_bảng&gt; WHERE &lt;điều_kiện&gt; cho phép xóa các bản ghi thỏa mãn điều kiện.", ans: true },
+                    { text: "Các câu lệnh GRANT và REVOKE thuộc nhóm DCL, dùng để kiểm soát quyền truy cập dữ liệu.", ans: true }
+                ],
+                exp: "Đáp án: Đ - S - Đ - Đ. INSERT INTO dùng để thêm mới bản ghi, còn sửa dữ liệu đã có dùng lệnh UPDATE."
+            },
+
+            // ================= BÀI 15: BẢO MẬT VÀ AN TOÀN HỆ CSDL (Câu 79 - 91) =================
+            {
+                origNum: 79, lesson: 15, type: 'mc', level: 'NB',
+                q: "Quyền thường thấy của tài khoản guest là?",
+                options: [
+                    "Quy định liên quan đến ý thức và trách nhiệm của người dùng đối với tài khoản của mình và dữ liệu trong CSDL",
+                    "Quy định về tổ chức đảm bảo an ninh mạng cùng với hệ thống phần cứng và phần mềm cụ thể",
+                    "Danh sách các nhóm người dùng và danh sách tài khoản truy xuất CSDL với quyền hạn tương ứng",
+                    "Tìm kiếm và xem."
+                ],
+                ans: 3,
+                exp: "Nhóm khách (guest) chỉ được cấp quyền cơ bản là tìm kiếm và xem dữ liệu công khai."
+            },
+            {
+                origNum: 80, lesson: 15, type: 'mc', level: 'NB',
+                q: "Sự cố có thể xảy ra làm ảnh hưởng đến dữ liệu trong CSDL là?",
+                options: [
+                    "Sự cố về nguồn điện.",
+                    "Sự cố hư hỏng thiết bị lưu trữ.",
+                    "Sự cố về nguồn điện và hư hỏng thiết bị lưu trữ.",
+                    "Dữ liệu trong CSDL luôn luôn được an toàn và không thể xảy ra sự cố."
+                ],
+                ans: 2,
+                exp: "Mất điện đột ngột, quá tải điện hoặc hư hỏng ổ đĩa lưu trữ đều có thể gây hỏng hoặc mất dữ liệu."
+            },
+            {
+                origNum: 81, lesson: 15, type: 'mc', level: 'NB',
+                q: "Có thể khắc phục sự cố về nguồn điện với trường hợp hệ thống cấp điện không đủ công suất bằng cách?",
+                options: [
+                    "Quản lí thời gian sử dụng các thiết bị lưu trữ.",
+                    "Sử dụng các thiết bị ít tiêu tốn điện.",
+                    "Xây dựng hệ thống cấp điện đủ công suất.",
+                    "Bật điện liên tục cả ngày và đêm để nguồn điện không bị ảnh hưởng."
+                ],
+                ans: 2,
+                exp: "Để khắc phục nguồn điện không đủ công suất, cần thiết kế và xây dựng hệ thống cấp điện đủ công suất kèm bộ lưu điện dự phòng."
+            },
+            {
+                origNum: 82, lesson: 15, type: 'mc', level: 'NB',
+                q: "Tại sao cần phải có những quy định về ý thức và trách nhiệm của người dùng đối với tài khoản của mình và dữ liệu trong CSDL?",
+                options: [
+                    "Nó giúp người dùng thực hiện các biện pháp bảo mật",
+                    "Tránh mất mát dữ liệu",
+                    "Đảm bảo tính trung thực của dữ liệu và phát hiện lỗ hổng bảo mật",
+                    "Nó giúp người dùng thực hiện các biện pháp bảo mật, hạn chế mất mát, rò rỉ dữ liệu và đảm bảo tính trung thực của dữ liệu cũng như có thể phát hiện lỗ hổng bảo mật."
+                ],
+                ans: 3,
+                exp: "Ý thức và trách nhiệm của người dùng giúp bảo vệ tài khoản, ngăn rò rỉ dữ liệu và phát hiện sớm các bất thường."
+            },
+            {
+                origNum: 83, lesson: 15, type: 'mc', level: 'TH',
+                q: "Tại sao cần có những quy định về ý thức trách nhiệm của những người vận hành hệ thống?",
+                options: [
+                    "Để đảm bảo tính ổn định, an toàn và bảo mật của hệ thống",
+                    "Giảm thiểu nguy cơ lỗi do con người",
+                    "Bảo vệ dữ liệu và thông tin, đảm bảo tính pháp lý cũng như tăng hiệu suất và độ tin cậy của hệ thống",
+                    "Để giảm thiểu nguy cơ lỗi do con người, đảm bảo tính ổn định, an toàn và bảo mật của hệ thống và bảo vệ dữ liệu, thông tin. Ngoài ra, những quy định này còn đảm bảo tính pháp lý, tăng hiệu suất và độ tin cậy của hệ thống."
+                ],
+                ans: 3,
+                exp: "Người vận hành có quyền hạn lớn nên quy định trách nhiệm giúp giảm lỗi thao tác và đảm bảo an toàn, pháp lý cho toàn hệ thống."
+            },
+            {
+                origNum: 84, lesson: 15, type: 'mc', level: 'TH',
+                q: "Để xây dựng chính sách bảo mật CSDL thì cần phải?",
+                options: [
+                    "Lập danh sách đối với nhóm guest của hệ CSDL.",
+                    "Xác định quyền hạn các nhóm người dùng đối với hệ CSDL.",
+                    "Lập danh sách và xác định quyền hạn các nhóm người dùng đối với hệ CSDL.",
+                    "Xác định quyền hạn đối với nhóm guest của hệ CSDL."
+                ],
+                ans: 2,
+                exp: "Chính sách bảo mật cần lập danh sách các nhóm người dùng và quy định rõ quyền hạn tương ứng cho từng nhóm."
+            },
+            {
+                origNum: 85, lesson: 15, type: 'mc', level: 'TH',
+                q: "Các nhóm người dùng đối với hệ CSDL có thể gồm?",
+                options: [
+                    "Nhóm người không cần khai báo.",
+                    "Nhóm người có quyền xóa, sửa dữ liệu nhưng không được thay đổi cấu trúc.",
+                    "Nhóm người có toàn quyền đối với các bảng CSDL.",
+                    "Nhóm người không cần khai báo, nhóm người có quyền xóa, sửa dữ liệu nhưng không được thay đổi cấu trúc và nhóm người có toàn quyền đối với các bảng CSDL."
+                ],
+                ans: 3,
+                exp: "Hệ CSDL phân chia thành nhiều nhóm người dùng từ khách vãng lai (guest), người cập nhật dữ liệu đến quản trị viên toàn quyền."
+            },
+            {
+                origNum: 86, lesson: 15, type: 'mc', level: 'VD',
+                q: "Nhóm người nào có quyền cao nhất (toàn quyền) đối với việc quản trị và kiểm soát mọi hoạt động trong một CSDL?",
+                options: [
+                    "Người quản trị cơ sở dữ liệu (DBA).",
+                    "Người dùng có quyền tạo lập một vài bảng tạm thời.",
+                    "Người lập trình ứng dụng cơ sở dữ liệu.",
+                    "Người dùng cuối có quyền cập nhật và khai thác dữ liệu."
+                ],
+                ans: 0,
+                exp: "Người quản trị CSDL (Database Administrator - DBA) nắm giữ quyền cao nhất để quản trị và bảo mật hệ thống."
+            },
+            {
+                origNum: 87, lesson: 15, type: 'mc', level: 'VD',
+                q: "Trong hệ CSDL, nhận định nào sau đây đúng khi nói về vai trò người dùng?",
+                options: [
+                    "Người dùng có quyền tạo lập các bảng của CSDL",
+                    "Người dùng có quyền thêm vào CSDL nhưng không có quyền xóa, chỉnh sửa",
+                    "Người dùng được quyền tìm kiếm, xem nhưng không có quyền cập nhật",
+                    "Người dùng có quyền xóa, sửa nhưng không có quyền thay đổi cấu trúc bảng, không có quyền xóa bảng"
+                ],
+                ans: 3,
+                exp: "Người dùng tác nghiệp được cấp quyền cập nhật (thêm, sửa, xóa) dữ liệu nhưng không được phép thay đổi cấu trúc hay xóa bảng."
+            },
+            {
+                origNum: 88, lesson: 15, type: 'mc', level: 'VD',
+                q: "Khi một ứng dụng CSDL hoạt động, người quản trị:",
+                options: [
+                    "Có thể biết được hết người dùng đang làm gì, các hoạt động diễn ra bên trong hệ thống ra sao.",
+                    "Có thể quản lý được hết người dùng đang làm gì, các hoạt động diễn ra bên trong hệ thống ra sao.",
+                    "Không thể biết được hết người dùng đang làm gì, các hoạt động diễn ra bên trong hệ thống ra sao.",
+                    "Quản lý và điều khiển được tất cả mọi hoạt động đối với hệ thống."
+                ],
+                ans: 2,
+                exp: "Theo SGK Tin học 11: Trong quá trình hệ thống hoạt động bình thường, người quản trị không thể tự mắt biết hết mọi thao tác tức thời nếu không có công cụ ghi nhật ký và giám sát."
+            },
+            {
+                origNum: 89, lesson: 15, type: 'tf', level: 'NB',
+                q: "An ninh và bảo mật trong hệ thống CSDL yêu cầu các biện pháp giám sát, quy định về trách nhiệm và kế hoạch xử lý sự cố để bảo vệ dữ liệu.",
+                items: [
+                    { text: "Giám sát trạng thái hoạt động của hệ thống và người dùng là cần thiết để đảm bảo an ninh trong hệ thống CSDL.", ans: true },
+                    { text: "Không cần lưu trữ hoạt động của hệ thống và người dùng, vì điều này không liên quan đến an ninh dữ liệu.", ans: false },
+                    { text: "Kế hoạch xử lý sự cố bao gồm việc khôi phục dữ liệu từ các bản sao lưu để đảm bảo tính liên tục trong hoạt động của hệ thống.", ans: true },
+                    { text: "Danh sách tài khoản truy xuất CSDL và quyền hạn tương ứng là một phần của chính sách bảo mật toàn diện.", ans: true }
+                ],
+                exp: "Đáp án: Đ - S - Đ - Đ. Lưu trữ nhật ký (log) hoạt động của người dùng rất quan trọng để truy vết khi xảy ra sự cố bảo mật."
+            },
+            {
+                origNum: 90, lesson: 15, type: 'tf', level: 'TH',
+                q: "Chính sách an toàn dữ liệu cần bao gồm các quy định và kế hoạch để xử lý sự cố, đồng thời hỗ trợ phục hồi dữ liệu từ các bản sao lưu.",
+                items: [
+                    { text: "Chính sách an toàn dữ liệu chỉ cần tập trung vào việc sao lưu dữ liệu, không cần quan tâm đến trách nhiệm của người dùng.", ans: false },
+                    { text: "Kế hoạch xử lý sự cố cần được xây dựng để ứng phó với các tình huống như mất dữ liệu do sự cố điện hoặc thiết bị.", ans: true },
+                    { text: "Các hệ QTCSDL hiện nay hỗ trợ chức năng sao lưu định kỳ và phục hồi dữ liệu từ bản sao lưu gần nhất.", ans: true },
+                    { text: "Người vận hành hệ thống không cần có trách nhiệm trong việc đảm bảo an toàn dữ liệu.", ans: false }
+                ],
+                exp: "Đáp án: S - Đ - Đ - S. Yếu tố con người (cả người dùng và người vận hành) đóng vai trò then chốt trong an toàn dữ liệu."
+            },
+            {
+                origNum: 91, lesson: 15, type: 'tf', level: 'VD',
+                q: "Bảo đảm an toàn dữ liệu trong hệ thống CSDL đòi hỏi các biện pháp để đối phó với sự cố về nguồn điện và hỏng thiết bị lưu trữ.",
+                items: [
+                    { text: "Dùng bộ lưu điện là một biện pháp để đảm bảo an toàn dữ liệu trong trường hợp hệ thống cấp điện ngừng đột ngột.", ans: true },
+                    { text: "Thiết bị lưu trữ không cần thay thế cho đến khi gặp sự cố hư hỏng, ngay cả khi đã quá tuổi thọ.", ans: false },
+                    { text: "Sao lưu dữ liệu định kỳ là cần thiết để bảo vệ dữ liệu trong trường hợp thiết bị lưu trữ bị hư hỏng.", ans: true },
+                    { text: "Hệ thống cấp điện cần được kiểm tra thường xuyên để tránh tình trạng quá tải, đặc biệt trong các thời điểm nhu cầu sử dụng điện tăng cao.", ans: true }
+                ],
+                exp: "Đáp án: Đ - S - Đ - Đ. Cần chủ động kiểm tra và thay thế thiết bị lưu trữ đã hết tuổi thọ trước khi hỏng hóc gây mất dữ liệu."
+            },
+
+            // ================= BÀI 16: NGHỀ QUẢN TRỊ CƠ SỞ DỮ LIỆU (Câu 92 - 104) =================
+            {
+                origNum: 92, lesson: 16, type: 'mc', level: 'NB',
+                q: "Vai trò chính của nhà quản trị CSDL trong tổ chức là gì?",
+                options: [
+                    "Xây dựng phần mềm mới.",
+                    "Đảm bảo CSDL luôn sẵn sàng và an toàn.",
+                    "Quản lý nhân sự trong tổ chức.",
+                    "Kiểm soát truy cập vào các ứng dụng web."
+                ],
+                ans: 1,
+                exp: "Nhiệm vụ cốt lõi của nhà quản trị CSDL (DBA) là đảm bảo CSDL hoạt động ổn định, sẵn sàng và an toàn bảo mật."
+            },
+            {
+                origNum: 93, lesson: 16, type: 'mc', level: 'NB',
+                q: "Nhà quản trị CSDL cần làm gì để đảm bảo an toàn cho dữ liệu?",
+                options: [
+                    "Cài đặt lại hệ điều hành thường xuyên.",
+                    "Giám sát các thiết bị phần cứng.",
+                    "Thực hiện sao lưu dữ liệu định kỳ.",
+                    "Tăng cường dung lượng bộ nhớ của hệ thống."
+                ],
+                ans: 2,
+                exp: "Sao lưu (backup) dữ liệu định kỳ giúp bảo toàn dữ liệu trước mọi rủi ro sự cố."
+            },
+            {
+                origNum: 94, lesson: 16, type: 'mc', level: 'NB',
+                q: "Kỹ năng nào quan trọng nhất mà nhà quản trị CSDL cần có?",
+                options: [
+                    "Kỹ năng lập trình ứng dụng web.",
+                    "Kỹ năng sử dụng hệ quản trị CSDL.",
+                    "Kỹ năng thiết kế đồ họa.",
+                    "Kỹ năng điều hành nhóm."
+                ],
+                ans: 1,
+                exp: "Nhà quản trị CSDL phải thành thạo việc cài đặt, cấu hình, vận hành và tối ưu các hệ quản trị CSDL."
+            },
+            {
+                origNum: 95, lesson: 16, type: 'mc', level: 'NB',
+                q: "Công việc của nhà quản trị CSDL liên quan đến bảo mật bao gồm:",
+                options: [
+                    "Cải tiến giao diện của hệ thống CSDL.",
+                    "Thiết lập các chương trình diệt virus cho máy chủ CSDL.",
+                    "Phân quyền truy cập và giám sát hoạt động truy cập dữ liệu.",
+                    "Tạo tài khoản người dùng mới hàng tuần."
+                ],
+                ans: 2,
+                exp: "Quản lý tài khoản, phân quyền truy cập (GRANT/REVOKE) và giám sát truy cập là nhiệm vụ bảo mật trọng tâm."
+            },
+            {
+                origNum: 96, lesson: 16, type: 'mc', level: 'TH',
+                q: "Khi có lỗi phần mềm quản trị CSDL, nhà quản trị cần làm gì?",
+                options: [
+                    "Xóa toàn bộ dữ liệu và khởi động lại hệ thống.",
+                    "Tắt hệ thống CSDL để chờ giải quyết.",
+                    "Sửa chữa lỗi bằng tay trên từng bản ghi dữ liệu.",
+                    "Cài đặt và cập nhật lại phần mềm quản trị CSDL."
+                ],
+                ans: 3,
+                exp: "Nhà quản trị cần cập nhật bản vá hoặc cài đặt lại phần mềm hệ QTCSDL để khắc phục lỗi hệ thống."
+            },
+            {
+                origNum: 97, lesson: 16, type: 'mc', level: 'TH',
+                q: "Tại sao việc đảm bảo tài nguyên cho các hoạt động CSDL lại quan trọng?",
+                options: [
+                    "Để đáp ứng nhu cầu phát triển dữ liệu và công nghệ liên quan.",
+                    "Để hệ thống có thể chạy nhanh hơn so với đối thủ.",
+                    "Để tiết kiệm chi phí lưu trữ.",
+                    "Để tăng số lượng người dùng đồng thời trong hệ thống."
+                ],
+                ans: 0,
+                exp: "Dữ liệu tổ chức ngày càng phình to nên cần dự trù dung lượng lưu trữ, bộ nhớ và năng lực xử lí để đáp ứng sự phát triển."
+            },
+            {
+                origNum: 98, lesson: 16, type: 'mc', level: 'TH',
+                q: "Nhà quản trị CSDL có thể nâng cao kỹ năng nghề nghiệp thông qua:",
+                options: [
+                    "Thực hiện các dự án nhỏ và học các chứng chỉ trong nước, quốc tế.",
+                    "Chỉ học từ các trường đại học.",
+                    "Tham gia các khóa học về lập trình web.",
+                    "Làm việc với các dự án phần mềm mã nguồn mở."
+                ],
+                ans: 0,
+                exp: "Kết hợp thực hành qua các dự án thực tế và thi lấy chứng chỉ chuyên ngành giúp nâng cao năng lực nghề nghiệp."
+            },
+            {
+                origNum: 99, lesson: 16, type: 'mc', level: 'VD',
+                q: "Khi thiết kế hoặc điều chỉnh CSDL, nhà quản trị CSDL cần chú ý đến:",
+                options: [
+                    "Tăng cường màu sắc giao diện.",
+                    "Đảm bảo tính nhất quán và toàn vẹn của dữ liệu.",
+                    "Tăng cường truy cập cho tất cả mọi người.",
+                    "Giảm số lượng bảng trong CSDL"
+                ],
+                ans: 1,
+                exp: "Thiết lập các ràng buộc khóa chính, khóa ngoài và quy tắc nghiệp vụ để giữ tính nhất quán và toàn vẹn dữ liệu."
+            },
+            {
+                origNum: 100, lesson: 16, type: 'mc', level: 'VD',
+                q: "Trong tình huống mất dữ liệu do sự cố, nhà quản trị CSDL cần làm gì đầu tiên?",
+                options: [
+                    "Định dạng lại ổ đĩa.",
+                    "Kiểm tra hệ thống mạng.",
+                    "Tăng dung lượng của hệ thống",
+                    "Khôi phục dữ liệu từ các bản sao lưu."
+                ],
+                ans: 3,
+                exp: "Ưu tiên hàng đầu là phục hồi (restore) dữ liệu từ bản sao lưu gần nhất để hệ thống sớm hoạt động trở lại."
+            },
+            {
+                origNum: 101, lesson: 16, type: 'mc', level: 'VD',
+                q: "Yếu tố nào sau đây là phẩm chất quan trọng của một nhà quản trị CSDL?",
+                options: [
+                    "Sáng tạo trong thiết kế giao diện phần mềm.",
+                    "Khả năng lãnh đạo một nhóm phát triển phần mềm.",
+                    "Cẩn thận, tỉ mỉ và kiên trì.",
+                    "Khả năng marketing các sản phẩm dữ liệu."
+                ],
+                ans: 2,
+                exp: "Quản trị CSDL liên quan trực tiếp đến tài sản dữ liệu sống còn của tổ chức nên đòi hỏi sự cẩn thận, tỉ mỉ và kiên trì cao."
+            },
+            {
+                origNum: 102, lesson: 16, type: 'tf', level: 'NB',
+                q: "Cơ hội việc làm trong lĩnh vực quản trị CSDL đang gia tăng, mở ra nhiều cơ hội cho những người có kỹ năng và kiến thức phù hợp.",
+                items: [
+                    { text: "Nhu cầu nhân lực quản trị CSDL đang giảm do sự phát triển của các ứng dụng tin học.", ans: false },
+                    { text: "Có thể tìm thấy rất nhiều địa chỉ tuyển dụng quản trị CSDL thông qua công cụ tìm kiếm trên Internet.", ans: true },
+                    { text: "Việc làm trong lĩnh vực quản trị CSDL chỉ giới hạn ở một số ít công ty lớn.", ans: false },
+                    { text: "Sự phát triển của các ứng dụng tin học sử dụng CSDL làm tăng nhu cầu nhân lực quản trị CSDL.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - S - Đ. Hầu hết các doanh nghiệp, ngân hàng, trường học, bệnh viện đều cần quản lý CSDL nên nhu cầu nhân lực rất lớn."
+            },
+            {
+                origNum: 103, lesson: 16, type: 'tf', level: 'TH',
+                q: "Vai trò của nhà quản trị CSDL là đảm bảo hệ thống CSDL hoạt động hiệu quả và an toàn, đòi hỏi người quản trị phải có những kỹ năng và kiến thức chuyên sâu.",
+                items: [
+                    { text: "Nhà quản trị CSDL chỉ cần đảm bảo hệ thống hoạt động thông suốt, không cần quan tâm đến an toàn và bảo mật dữ liệu.", ans: false },
+                    { text: "Đảm bảo an toàn và bảo mật cho dữ liệu là một nhiệm vụ quan trọng của nhà quản trị CSDL.", ans: true },
+                    { text: "Nhà quản trị CSDL cần được đào tạo bài bản và liên tục rèn luyện kỹ năng để thực hiện công việc một cách hiệu quả.", ans: true },
+                    { text: "Vai trò của nhà quản trị CSDL chỉ giới hạn trong việc cài đặt và nâng cấp hệ QTCSDL.", ans: false }
+                ],
+                exp: "Đáp án: S - Đ - Đ - S. Nhà quản trị CSDL đảm nhiệm toàn diện từ thiết kế, tối ưu hiệu năng, phân quyền bảo mật đến sao lưu phục hồi."
+            },
+            {
+                origNum: 104, lesson: 16, type: 'tf', level: 'VD',
+                q: "Nhà quản trị CSDL cần có những kỹ năng và phẩm chất đặc biệt để quản lý và đảm bảo an toàn cho CSDL một cách hiệu quả.",
+                items: [
+                    { text: "Nhà quản trị CSDL cần thành thạo hệ QTCSDL nhưng không cần biết cách thiết kế CSDL.", ans: false },
+                    { text: "Kỹ năng phân tích là một trong những yếu tố quan trọng đối với nhà quản trị CSDL.", ans: true },
+                    { text: "Học tập suốt đời giúp nhà quản trị CSDL cập nhật kiến thức mới và nâng cao kỹ năng nghề nghiệp.", ans: true },
+                    { text: "Việc rèn luyện kỹ năng trong các khóa học và công việc thực tế là cần thiết để trở thành nhà quản trị CSDL giỏi.", ans: true }
+                ],
+                exp: "Đáp án: S - Đ - Đ - Đ. Nhà quản trị CSDL cần nắm vững cả kiến thức thiết kế, phân tích và chuẩn hóa CSDL."
+            }
+        ];
+
+        // =========================================================================
+        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // =========================================================================
+        let state = {
+            mode: 'review', // 'review' | 'mock'
+            // Bộ lọc chế độ ôn tập
+            lesson: 'all',
+            qType: 'all',
+            level: 'all',
+            keyword: '',
+            instantGrade: true,
+            revealAll: false,
+            submitted: false,
+            // Danh sách câu hỏi đang hiển thị
+            displayedQuestions: [],
+            // Đáp án người dùng:
+            // Với 'mc': userAnswers[origNum] = 0..3
+            // Với 'tf': userAnswers[origNum] = { 0: true/false, 1: ..., 2: ..., 3: ... }
+            userAnswers: {},
+            // Bộ đếm thời gian
+            startTime: Date.now(),
+            timerInterval: null,
+            remainingSeconds: 45 * 60
+        };
+
+        // =========================================================================
+        // 3. HÀM TIỆN ÍCH
+        // =========================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function stopMockTimer() {
+            if (state.timerInterval) {
+                clearInterval(state.timerInterval);
+                state.timerInterval = null;
+            }
+        }
+
+        function startMockTimer() {
+            stopMockTimer();
+            state.remainingSeconds = 45 * 60;
+            const timerEl = document.getElementById('mockTimerDisplay');
+            timerEl.textContent = formatSeconds(state.remainingSeconds);
+
+            state.timerInterval = setInterval(() => {
+                state.remainingSeconds--;
+                timerEl.textContent = formatSeconds(Math.max(0, state.remainingSeconds));
+                if (state.remainingSeconds <= 0) {
+                    stopMockTimer();
+                    if (!state.submitted) {
+                        submitQuiz(true);
+                    }
+                }
+            }, 1000);
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            return (tmp.textContent || tmp.innerText || '').toLowerCase();
+        }
+
+        function getLevelBadgeInfo(level) {
+            if (level === 'NB') {
+                return { label: 'Biết', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+            }
+            if (level === 'TH') {
+                return { label: 'Hiểu', cls: 'bg-amber-50 text-amber-700 border-amber-200' };
+            }
+            return { label: 'Vận dụng', cls: 'bg-rose-50 text-rose-700 border-rose-200' };
+        }
+
+        // =========================================================================
+        // 4. CHUYỂN CHẾ ĐỘ & LỌC DỮ LIỆU
+        // =========================================================================
+        function switchMode(newMode) {
+            state.mode = newMode;
+            state.submitted = false;
+            state.revealAll = false;
+            state.userAnswers = {};
+            state.startTime = Date.now();
+
+            const btnReview = document.getElementById('btnTabReview');
+            const btnMock = document.getElementById('btnTabMock');
+            const reviewFilterCard = document.getElementById('reviewFilterCard');
+            const reviewActionCard = document.getElementById('reviewActionCard');
+            const mockControlCard = document.getElementById('mockControlCard');
+
+            if (newMode === 'review') {
+                stopMockTimer();
+                btnReview.className = 'w-full py-3.5 px-4 rounded-2xl bg-white text-blue-900 font-extrabold text-base sm:text-lg border-2 border-blue-700 shadow-xs transition flex items-center gap-3 text-left';
+                btnMock.className = 'w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 text-blue-900 font-extrabold text-base sm:text-lg border border-slate-200 shadow-xs transition flex items-center gap-3 text-left';
+
+                reviewFilterCard.classList.remove('hidden');
+                reviewActionCard.classList.remove('hidden');
+                mockControlCard.classList.add('hidden');
+
+                applyReviewFilters(false);
+            } else {
+                btnMock.className = 'w-full py-3.5 px-4 rounded-2xl bg-white text-blue-900 font-extrabold text-base sm:text-lg border-2 border-blue-700 shadow-xs transition flex items-center gap-3 text-left';
+                btnReview.className = 'w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-slate-50 text-blue-900 font-extrabold text-base sm:text-lg border border-slate-200 shadow-xs transition flex items-center gap-3 text-left';
+
+                reviewFilterCard.classList.add('hidden');
+                reviewActionCard.classList.add('hidden');
+                mockControlCard.classList.remove('hidden');
+
+                generateMockExam();
+            }
+        }
+
+        function applyReviewFilters(shouldShuffle = false) {
+            const lessonVal = document.getElementById('filterLesson').value;
+            const typeVal = document.getElementById('filterType').value;
+            const levelVal = document.getElementById('filterLevel').value;
+            const kwVal = document.getElementById('filterKeyword').value.trim().toLowerCase();
+
+            state.lesson = lessonVal;
+            state.qType = typeVal;
+            state.level = levelVal;
+            state.keyword = kwVal;
+
+            const clearBtn = document.getElementById('btnClearKeyword');
+            if (kwVal.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            let filtered = QUESTION_BANK.filter(item => {
+                if (lessonVal !== 'all' && String(item.lesson) !== lessonVal) return false;
+                if (typeVal !== 'all' && item.type !== typeVal) return false;
+                if (levelVal !== 'all' && item.level !== levelVal) return false;
+
+                if (kwVal !== '') {
+                    const qText = stripHtml(item.q);
+                    const expText = stripHtml(item.exp || '');
+                    let subText = '';
+                    if (item.type === 'mc') {
+                        subText = item.options.map(o => stripHtml(o)).join(' ');
+                    } else {
+                        subText = item.items.map(i => stripHtml(i.text)).join(' ');
+                    }
+                    const fullSearchable = `${qText} ${subText} ${expText} bài ${item.lesson} câu ${item.origNum}`;
+                    if (!fullSearchable.includes(kwVal)) return false;
+                }
+                return true;
+            });
+
+            if (shouldShuffle) {
+                filtered = shuffleArray(filtered);
+            }
+
+            state.displayedQuestions = filtered;
+            renderQuestions();
+            updateStats();
+        }
+
+        function generateMockExam() {
+            state.submitted = false;
+            state.revealAll = false;
+            state.userAnswers = {};
+            state.startTime = Date.now();
+
+            const allMC = QUESTION_BANK.filter(q => q.type === 'mc');
+            const allTF = QUESTION_BANK.filter(q => q.type === 'tf');
+
+            const pickedMC = shuffleArray(allMC).slice(0, 24);
+            const pickedTF = shuffleArray(allTF).slice(0, 4);
+
+            state.displayedQuestions = [...pickedMC, ...pickedTF];
+            startMockTimer();
+            renderQuestions();
+            updateStats();
+        }
+
+        // =========================================================================
+        // 5. HIỂN THỊ THẺ CÂU HỎI GIỐNG HỆT MẪU
+        // =========================================================================
+        function renderQuestions() {
+            const container = document.getElementById('questionListContainer');
+            container.innerHTML = '';
+
+            if (state.displayedQuestions.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-xs">
+                        <div class="text-4xl mb-2">🔍</div>
+                        <h3 class="text-base font-bold text-slate-800">Không tìm thấy câu hỏi phù hợp</h3>
+                        <p class="text-sm text-slate-500 mt-1">Anh hãy thử đổi bài học, mức độ hoặc xóa từ khóa tìm kiếm nhé.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const subLabels = ['a)', 'b)', 'c)', 'd)'];
+            let hasRenderedPart1Header = false;
+            let hasRenderedPart2Header = false;
+
+            state.displayedQuestions.forEach((item, idx) => {
+                // Ở chế độ Đề thi thử, chèn tiêu đề PHẦN I và PHẦN II rõ ràng như ảnh mẫu
+                if (state.mode === 'mock') {
+                    if (item.type === 'mc' && !hasRenderedPart1Header) {
+                        hasRenderedPart1Header = true;
+                        const p1Heading = document.createElement('h2');
+                        p1Heading.className = 'text-xl sm:text-2xl font-extrabold text-blue-900 uppercase tracking-tight pt-2 pb-1 leading-snug';
+                        p1Heading.textContent = 'PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (24 câu)';
+                        container.appendChild(p1Heading);
+                    }
+                    if (item.type === 'tf' && !hasRenderedPart2Header) {
+                        hasRenderedPart2Header = true;
+                        const p2Heading = document.createElement('h2');
+                        p2Heading.className = 'text-xl sm:text-2xl font-extrabold text-blue-900 uppercase tracking-tight pt-4 pb-1 leading-snug';
+                        p2Heading.textContent = 'PHẦN II. TRẮC NGHIỆM ĐÚNG/SAI (4 câu)';
+                        container.appendChild(p2Heading);
+                    }
+                }
+
+                const lvlInfo = getLevelBadgeInfo(item.level);
+                const typeBadgeText = item.type === 'mc' ? 'Nhiều lựa chọn' : 'Đúng / Sai';
+                const typeBadgeCls = item.type === 'mc'
+                    ? 'bg-sky-50 text-sky-700 border-sky-200'
+                    : 'bg-purple-50 text-purple-700 border-purple-200';
+
+                // Đánh số câu: ở Đề thi thử, Phần II bắt đầu lại từ Câu 1 -> Câu 4
+                const displayQuestionNumber = (state.mode === 'mock' && item.type === 'tf')
+                    ? (idx - 24 + 1)
+                    : (idx + 1);
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/90 transition';
+
+                // Hàng 1: [Câu X] [Bài Y] [Nhiều lựa chọn / Đúng / Sai]
+                // Hàng 2: [Biết / Hiểu / Vận dụng] (Câu gốc: #Z)
+                const headerHtml = `
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700">
+                            Câu ${displayQuestionNumber}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                            Bài ${item.lesson}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${typeBadgeCls}">
+                            ${typeBadgeText}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${lvlInfo.cls}">
+                            ${lvlInfo.label}
+                        </span>
+                        <span class="text-xs font-medium text-slate-400">
+                            (Câu gốc: #${item.origNum})
+                        </span>
+                    </div>
+                    <div class="text-base sm:text-[17px] font-bold text-slate-900 leading-relaxed mb-3.5">
+                        ${item.q}
+                    </div>
+                `;
+
+                card.innerHTML = headerHtml;
+
+                // Nội dung đáp án tùy theo dạng câu hỏi
+                if (item.type === 'mc') {
+                    const userChoice = state.userAnswers[item.origNum];
+                    const isAnswered = userChoice !== undefined;
+                    const showFeedback = state.submitted || state.revealAll ||
+                        (state.mode === 'review' && state.instantGrade && isAnswered);
+
+                    const optList = document.createElement('div');
+                    optList.className = 'space-y-2.5';
+
+                    item.options.forEach((optText, optIdx) => {
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+
+                        let btnStyle = 'bg-white hover:bg-blue-50/60 border-slate-200 text-slate-800';
+                        let letterStyle = 'text-slate-900 font-extrabold';
+                        let statusTag = '';
+
+                        if (showFeedback) {
+                            if (optIdx === item.ans) {
+                                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+                                letterStyle = 'text-emerald-700 font-extrabold';
+                                statusTag = '<span class="ml-auto shrink-0 text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">✓ Đúng</span>';
+                            } else if (isAnswered && optIdx === userChoice) {
+                                btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 font-semibold';
+                                letterStyle = 'text-rose-700 font-extrabold';
+                                statusTag = '<span class="ml-auto shrink-0 text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md">✕ Sai</span>';
+                            } else {
+                                btnStyle = 'bg-slate-50/60 border-slate-200 text-slate-500';
+                            }
+                        } else if (isAnswered && optIdx === userChoice) {
+                            btnStyle = 'bg-blue-50 border-blue-600 text-blue-950 font-semibold ring-1 ring-blue-600';
+                            letterStyle = 'text-blue-700 font-extrabold';
+                        }
+
+                        btn.className = `w-full text-left p-3.5 rounded-xl border transition flex items-start gap-2.5 ${btnStyle}`;
+                        btn.innerHTML = `
+                            <span class="shrink-0 text-sm sm:text-base ${letterStyle}">${letters[optIdx]}.</span>
+                            <span class="flex-1 text-sm sm:text-base leading-snug">${optText}</span>
+                            ${statusTag}
+                        `;
+
+                        btn.addEventListener('click', () => {
+                            if (state.submitted) return;
+                            state.userAnswers[item.origNum] = optIdx;
+                            renderQuestions();
+                            updateStats();
+                        });
+
+                        optList.appendChild(btn);
+                    });
+
+                    card.appendChild(optList);
+
+                    if (showFeedback && item.exp) {
+                        const expBox = document.createElement('div');
+                        expBox.className = 'mt-3.5 p-3 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs sm:text-sm text-blue-950 leading-relaxed';
+                        expBox.innerHTML = `<span class="font-bold text-blue-800">💡 Giải thích:</span> ${item.exp}`;
+                        card.appendChild(expBox);
+                    }
+                } else {
+                    // DẠNG ĐÚNG / SAI (a, b, c, d trong từng khung có viền giống mẫu ảnh)
+                    const ansObj = state.userAnswers[item.origNum] || {};
+                    const answeredCount = Object.keys(ansObj).length;
+                    const showCardExp = state.submitted || state.revealAll ||
+                        (state.mode === 'review' && state.instantGrade && answeredCount === 4);
+
+                    const tfWrap = document.createElement('div');
+                    tfWrap.className = 'rounded-xl border border-slate-200 divide-y divide-slate-200 overflow-hidden';
+
+                    item.items.forEach((subItem, subIdx) => {
+                        const chosenVal = ansObj[subIdx]; // true | false | undefined
+                        const isSubAnswered = chosenVal !== undefined;
+                        const showSubFeedback = state.submitted || state.revealAll ||
+                            (state.mode === 'review' && state.instantGrade && isSubAnswered);
+
+                        let rowBg = 'bg-white';
+                        if (showSubFeedback) {
+                            if (isSubAnswered && chosenVal === subItem.ans) {
+                                rowBg = 'bg-emerald-50/60';
+                            } else if (isSubAnswered && chosenVal !== subItem.ans) {
+                                rowBg = 'bg-rose-50/60';
+                            } else {
+                                rowBg = 'bg-amber-50/40';
+                            }
+                        }
+
+                        const subRow = document.createElement('div');
+                        subRow.className = `p-3.5 transition ${rowBg}`;
+
+                        const subTextEl = document.createElement('div');
+                        subTextEl.className = 'text-sm sm:text-base text-slate-800 leading-relaxed mb-3';
+                        subTextEl.innerHTML = `<span class="font-extrabold text-slate-900 mr-1">${subLabels[subIdx]}</span> ${subItem.text}`;
+                        subRow.appendChild(subTextEl);
+
+                        // Hàng nút Đúng | Sai nằm cạnh nhau giống mẫu ảnh
+                        const btnGroup = document.createElement('div');
+                        btnGroup.className = 'flex items-center gap-2.5 pt-2 border-t border-slate-100';
+
+                        [true, false].forEach(boolVal => {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            const label = boolVal ? 'Đúng' : 'Sai';
+                            const isSelected = chosenVal === boolVal;
+
+                            let btnCls = 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300';
+                            if (showSubFeedback) {
+                                if (boolVal === subItem.ans) {
+                                    btnCls = 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-xs';
+                                } else if (isSelected && boolVal !== subItem.ans) {
+                                    btnCls = 'bg-rose-600 text-white border-rose-600 font-bold shadow-xs';
+                                } else {
+                                    btnCls = 'bg-white/70 text-slate-400 border-slate-200';
+                                }
+                            } else if (isSelected) {
+                                btnCls = 'bg-blue-700 text-white border-blue-700 font-bold shadow-xs';
+                            }
+
+                            btn.className = `px-4 py-1.5 rounded-lg border text-sm font-bold transition ${btnCls}`;
+                            btn.textContent = label;
+
+                            btn.addEventListener('click', () => {
+                                if (state.submitted) return;
+                                if (!state.userAnswers[item.origNum]) {
+                                    state.userAnswers[item.origNum] = {};
+                                }
+                                state.userAnswers[item.origNum][subIdx] = boolVal;
+                                renderQuestions();
+                                updateStats();
+                            });
+
+                            btnGroup.appendChild(btn);
+                        });
+
+                        if (showSubFeedback) {
+                            const statusSpan = document.createElement('span');
+                            const isRight = isSubAnswered && chosenVal === subItem.ans;
+                            statusSpan.className = `ml-auto text-xs font-bold ${isRight ? 'text-emerald-700' : 'text-rose-700'}`;
+                            statusSpan.textContent = `Đáp án: ${subItem.ans ? 'Đúng' : 'Sai'}`;
+                            btnGroup.appendChild(statusSpan);
+                        }
+
+                        subRow.appendChild(btnGroup);
+                        tfWrap.appendChild(subRow);
+                    });
+
+                    card.appendChild(tfWrap);
+
+                    if (showCardExp && item.exp) {
+                        const expBox = document.createElement('div');
+                        expBox.className = 'mt-3.5 p-3 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs sm:text-sm text-blue-950 leading-relaxed';
+                        expBox.innerHTML = `<span class="font-bold text-blue-800">💡 Giải thích:</span> ${item.exp}`;
+                        card.appendChild(expBox);
+                    }
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        // =========================================================================
+        // 6. CẬP NHẬT THỐNG KÊ & CHẤM ĐIỂM NỘP BÀI
+        // =========================================================================
+        function updateStats() {
+            const totalDisplayed = state.displayedQuestions.length;
+            let doneCount = 0;
+
+            state.displayedQuestions.forEach(item => {
+                if (item.type === 'mc') {
+                    if (state.userAnswers[item.origNum] !== undefined) doneCount++;
+                } else {
+                    const obj = state.userAnswers[item.origNum];
+                    if (obj && Object.keys(obj).length === 4) doneCount++;
+                }
+            });
+
+            document.getElementById('countSummaryText').textContent =
+                `Hiển thị ${totalDisplayed} / ${QUESTION_BANK.length} câu hỏi trong đề cương`;
+            document.getElementById('reviewProgressBadge').textContent =
+                `Đã làm: ${doneCount}/${totalDisplayed}`;
+            document.getElementById('mockProgressText').textContent =
+                `Đã hoàn thành: ${doneCount}/${totalDisplayed} câu hỏi trong đề thi thử.`;
+            document.getElementById('bottomStatusText').textContent =
+                `Đã làm ${doneCount}/${totalDisplayed} câu hỏi.`;
+        }
+
+        function submitQuiz(isAutoTimeout = false) {
+            stopMockTimer();
+            state.submitted = true;
+            renderQuestions();
+
+            const mcList = state.displayedQuestions.filter(q => q.type === 'mc');
+            const tfList = state.displayedQuestions.filter(q => q.type === 'tf');
+
+            let correctMC = 0;
+            mcList.forEach(q => {
+                if (state.userAnswers[q.origNum] === q.ans) correctMC++;
+            });
+
+            // Quy chế tính điểm Phần II Đúng/Sai: 1 ý = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ
+            const tfPointsMap = [0, 0.1, 0.25, 0.5, 1.0];
+            let correctSubItems = 0;
+            let rawTfScore = 0;
+
+            tfList.forEach(q => {
+                const ansObj = state.userAnswers[q.origNum] || {};
+                let rightInCard = 0;
+                q.items.forEach((subItem, subIdx) => {
+                    if (ansObj[subIdx] === subItem.ans) {
+                        rightInCard++;
+                        correctSubItems++;
+                    }
+                });
+                rawTfScore += tfPointsMap[rightInCard];
+            });
+
+            let finalScore = 0;
+            let mcScore = 0;
+            let tfScore = 0;
+
+            if (state.mode === 'mock') {
+                // Đề thi thử: 24 câu Phần I (0.25đ/câu = 6.0đ) + 4 câu Phần II (1.0đ/câu = 4.0đ) = 10.0đ
+                mcScore = correctMC * 0.25;
+                tfScore = rawTfScore;
+                finalScore = mcScore + tfScore;
+            } else {
+                // Chế độ ôn tập: Quy đổi tỉ lệ về thang 10
+                if (mcList.length > 0 && tfList.length > 0) {
+                    mcScore = (correctMC / mcList.length) * 6;
+                    tfScore = (rawTfScore / tfList.length) * 4;
+                    finalScore = mcScore + tfScore;
+                } else if (mcList.length > 0) {
+                    mcScore = (correctMC / mcList.length) * 10;
+                    finalScore = mcScore;
+                } else if (tfList.length > 0) {
+                    tfScore = (rawTfScore / tfList.length) * 10;
+                    finalScore = tfScore;
+                }
+            }
+
+            const elapsedSec = Math.floor((Date.now() - state.startTime) / 1000);
+            const rawStudentName = (document.getElementById('studentNameInput')?.value || '').trim();
+            const studentNameText = rawStudentName ? rawStudentName : 'Thí sinh tự do';
+
+            document.getElementById('resultStudentName').textContent = `Học sinh: ${studentNameText}`;
+            document.getElementById('resultSubtitle').textContent = isAutoTimeout
+                ? 'Hết thời gian làm bài! Hệ thống tự động nộp bài.'
+                : (state.mode === 'mock'
+                    ? 'Đề thi thử Tin học 11 (Thang 6đ Phần I + 4đ Phần II)'
+                    : 'Kết quả luyện tập theo bộ lọc hiện tại');
+
+            document.getElementById('totalScoreDisplay').textContent = finalScore.toFixed(2);
+            document.getElementById('mcScoreDetail').textContent =
+                `${correctMC}/${mcList.length} câu (${mcScore.toFixed(2)}đ)`;
+            document.getElementById('tfScoreDetail').textContent =
+                `${correctSubItems}/${tfList.length * 4} ý (${tfScore.toFixed(2)}đ)`;
+            document.getElementById('timeElapsedDetail').textContent = formatSeconds(elapsedSec);
+
+            const fbEl = document.getElementById('scoreFeedbackText');
+            if (finalScore >= 8.5) {
+                fbEl.textContent = '🌟 Xuất sắc! Em đã nắm rất vững kiến thức Tin học 11!';
+                fbEl.className = 'text-xs font-bold text-emerald-700 mt-1.5';
+            } else if (finalScore >= 6.5) {
+                fbEl.textContent = '👍 Khá tốt! Hãy xem lại các câu sai để đạt điểm tối đa nhé.';
+                fbEl.className = 'text-xs font-bold text-blue-700 mt-1.5';
+            } else {
+                fbEl.textContent = '💪 Cần ôn luyện thêm! Xem giải thích chi tiết bên dưới nhé.';
+                fbEl.className = 'text-xs font-bold text-amber-700 mt-1.5';
+            }
+
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        // =========================================================================
+        // 7. GẮN SỰ KIỆN TƯƠNG TÁC
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Nút Toàn màn hình
+            const btnFullscreen = document.getElementById('btnFullscreen');
+            const fullscreenText = document.getElementById('fullscreenText');
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().then(() => {
+                        fullscreenText.textContent = 'Thoát toàn màn hình';
+                    }).catch(() => {});
+                } else {
+                    document.exitFullscreen().then(() => {
+                        fullscreenText.textContent = 'Toàn màn hình';
+                    }).catch(() => {});
+                }
+            });
+
+            // Chuyển đổi Chế độ Ôn tập / Đề thi thử
+            document.getElementById('btnTabReview').addEventListener('click', () => switchMode('review'));
+            document.getElementById('btnTabMock').addEventListener('click', () => switchMode('mock'));
+
+            // Bộ lọc Ôn tập
+            document.getElementById('filterLesson').addEventListener('change', () => applyReviewFilters(false));
+            document.getElementById('filterType').addEventListener('change', () => applyReviewFilters(false));
+            document.getElementById('filterLevel').addEventListener('change', () => applyReviewFilters(false));
+            document.getElementById('filterKeyword').addEventListener('input', () => applyReviewFilters(false));
+            document.getElementById('btnClearKeyword').addEventListener('click', () => {
+                document.getElementById('filterKeyword').value = '';
+                applyReviewFilters(false);
+            });
+
+            // Checkbox chấm ngay
+            document.getElementById('chkInstantGrade').addEventListener('change', (e) => {
+                state.instantGrade = e.target.checked;
+                renderQuestions();
+            });
+
+            // Các nút thao tác ôn tập
+            document.getElementById('btnShowAllAns').addEventListener('click', () => {
+                state.revealAll = true;
+                renderQuestions();
+            });
+            document.getElementById('btnHideAllAns').addEventListener('click', () => {
+                state.revealAll = false;
+                renderQuestions();
+            });
+            document.getElementById('btnShuffleReview').addEventListener('click', () => {
+                applyReviewFilters(true);
+            });
+            document.getElementById('btnResetReview').addEventListener('click', () => {
+                state.submitted = false;
+                state.revealAll = false;
+                state.userAnswers = {};
+                state.startTime = Date.now();
+                renderQuestions();
+                updateStats();
+            });
+
+            // Các nút Đề thi thử & Nộp bài
+            document.getElementById('btnNewMock').addEventListener('click', () => generateMockExam());
+            document.getElementById('btnSubmitMockTop').addEventListener('click', () => submitQuiz(false));
+            document.getElementById('btnSubmitBottom').addEventListener('click', () => submitQuiz(false));
+
+            // Modal kết quả
+            document.getElementById('btnModalReview').addEventListener('click', () => {
+                document.getElementById('resultModal').classList.add('hidden');
+            });
+            document.getElementById('btnModalRetry').addEventListener('click', () => {
+                document.getElementById('resultModal').classList.add('hidden');
+                if (state.mode === 'mock') {
+                    generateMockExam();
+                } else {
+                    state.submitted = false;
+                    state.revealAll = false;
+                    state.userAnswers = {};
+                    state.startTime = Date.now();
+                    renderQuestions();
+                    updateStats();
+                }
+            });
+
+            // Nút cuộn lên đầu trang
+            const scrollBtn = document.getElementById('btnScrollTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 320) {
+                    scrollBtn.classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    scrollBtn.classList.add('opacity-0', 'pointer-events-none');
+                }
+            });
+            scrollBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Khởi chạy mặc định Chế độ Ôn Tập
+            switchMode('review');
+        });
+    </script>
+</body>
+</html>
